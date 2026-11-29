@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Americano", "category": "coffee", "price": 2500, "oldPrice": null, "image": "images/hero.svg", "description": "A classic coffee with a rich aroma and a smooth, bold taste" },
+  { "id": 2, "name": "Espresso", "category": "coffee", "price": 2000, "oldPrice": null, "image": "images/cappuccino.svg", "description": "A small but powerful shot with an intense flavor and rich crema" },
+  { "id": 3, "name": "Cappuccino", "category": "coffee", "price": 2800, "oldPrice": null, "image": "images/cappuccino.svg", "description": "Espresso with steamed milk and a thick layer of silky foam" },
+  { "id": 4, "name": "Lavender raf", "category": "coffee", "price": 2500, "oldPrice": null, "image": "images/raf.svg", "description": "Cream, vanilla and lavender" },
+  { "id": 5, "name": "Glace", "category": "cold", "price": 2500, "oldPrice": null, "image": "images/iced.svg", "description": "Chilled coffee with a scoop of ice cream" },
+  { "id": 6, "name": "Iced latte", "category": "cold", "price": 1500, "oldPrice": null, "image": "images/iced.svg", "description": "Double espresso, cold milk and ice" },
+  { "id": 7, "name": "Matcha", "category": "tea", "price": 900, "oldPrice": 2500, "image": "images/matcha.svg", "description": "Green tea with a fresh, earthy flavor and a creamy texture" },
+  { "id": 8, "name": "Bubble Tea", "category": "tea", "price": 3000, "oldPrice": null, "image": "images/matcha.svg", "description": "Sweet tea with milk and chewy tapioca pearls" },
+  { "id": 9, "name": "Pumpkin latte", "category": "seasonal", "price": 1800, "oldPrice": 2200, "image": "images/pumpkin.svg", "description": "Spiced pumpkin, cinnamon and nutmeg" },
+  { "id": 10, "name": "Butter croissant", "category": "dessert", "price": 900, "oldPrice": null, "image": "images/croissant.svg", "description": "Baked every morning with real butter" }
+]
