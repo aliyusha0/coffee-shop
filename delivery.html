@@ -1,66 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Delivery — Coffee Shop</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
   rel="stylesheet">
-    
-    
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/delivery.css">
-    
+    <script src="js/common.js" defer></script>
+    <script src="js/delivery.js" defer></script>
 </head>
 
 <body>
-
     <header>
         <div class="logo">
-        <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
+        <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon-light.png" data-dark-src="images/logo-icon-dark.png" class="logo-icon" alt=""></a>
         </div>
-
-        <input type="checkbox" id="burger-toggle" class="burger-checkbox">
-
-        <label for="burger-toggle" class="burger-btn" aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-        </label>
-
+        <button
+            type="button"
+            class="burger-btn"
+            aria-expanded="false"
+            aria-label="Open menu"
+        >☰</button>
         <nav class="nav-menu">
-        <ul>
-            <li><a href="index.html" class="nav-link">Home</a></li>
-            <li><a href="menu.html" class="nav-link">Menu</a></li>
-            <li><a href="discounts.html" class="nav-link active">Discounts</a></li>
-            <li><a href="delivery.html" class="nav-link">Delivery</a></li>
-            <li><a href="history.html" class="nav-link">About us</a></li>
-        </ul>
+            <ul>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="discounts.html" class="nav-link">Discounts</a></li>
+                <li><a href="delivery.html" class="nav-link active">Delivery</a></li>
+                <li><a href="history.html" class="nav-link">About us</a></li>
+            </ul>
         </nav>
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Переключить тему"
+            title="Переключить тему"
+        >
+        <img
+            id="theme-toggle-icon"
+            src="images/dark-logo.png"
+            data-dark-icon="images/light-logo.png"
+            alt="Переключатель темы"
+        >
+        </button>  
     </header>
-
     <main>
-
         <h1 class="page-title">Delivery Terms</h1>
-
         <section class="faq-section">
-
             <div class="faq-image">
                 <img
                     src="images/delivery-coffee.jpg"
                     alt="Coffee and freshly prepared drinks ready for delivery"
                 >
             </div>
-
             <div class="faq-content">
-
                 <h2>Frequently Asked Questions</h2>
-
                 <details>
                     <summary>Where do you deliver?</summary>
                     <p>
@@ -69,7 +68,6 @@
                         your address. Contact us to check your location.
                     </p>
                 </details>
-
                 <details>
                     <summary>How long does delivery take?</summary>
                     <p>
@@ -78,7 +76,6 @@
                         We will notify you if your order is delayed.
                     </p>
                 </details>
-
                 <details>
                     <summary>What is the delivery cost?</summary>
                     <p>
@@ -87,7 +84,6 @@
                         may qualify for free delivery.
                     </p>
                 </details>
-
                 <details>
                     <summary>What is the minimum order amount?</summary>
                     <p>
@@ -96,7 +92,6 @@
                         Prices depend on the items you choose.
                     </p>
                 </details>
-
                 <details>
                     <summary>Can I cancel or change my order?</summary>
                     <p>
@@ -106,74 +101,52 @@
                         your order has been prepared.
                     </p>
                 </details>
-
-
             </div>
-
         </section>
-
-
         <section id="payment-methods">
           <p class="section-label">SIMPLE & CONVENIENT</p>
           <h2>Payment Methods</h2>
-
           <div class="payment-list">
-
             <div class="payment-item">
               <span class="payment-number">01</span>
-
-              <img src="images/card-icon.png"
+              <img src="images/card-light-icon.png" data-dark-src="images/card-dark-icon.png"
                   alt="Bank card"
                   class="payment-icon">
-
               <div class="payment-info">
                 <h3>Bank Card</h3>
                 <p>Pay for your order online using a Visa or Mastercard bank card.</p>
               </div>
             </div>
-
             <div class="payment-item">
               <span class="payment-number">02</span>
-
-              <img src="images/qr-icon.png"
+              <img src="images/qr-light-icon.png" data-dark-src="images/qr-dark-icon.png"
                   alt="QR code"
                   class="payment-icon">
-
               <div class="payment-info">
                 <h3>QR Code</h3>
                 <p>Quick payment via QR code using your bank's mobile app upon receipt or online.</p>
               </div>
             </div>
-
             <div class="payment-item">
               <span class="payment-number">03</span>
-
-              <img src="images/cash-icon.png"
+              <img src="images/cash-light-icon.png" data-dark-src="images/cash-dark-icon.png"
                   alt="Cash"
                   class="payment-icon">
-
               <div class="payment-info">
                 <h3>Cash</h3>
                 <p>Pay cash to the courier upon receiving your order. Please prepare the exact amount.</p>
               </div>
             </div>
-
           </div>
         </section>
-
         <section class="contact-section">
-
             <div class="contact-form">
-
                 <h2>Contact Us</h2>
-
                 <p>
                     Have a question about delivery?
                     Send us a message.
                 </p>
-
-                <form action="#" method="post">
-
+                <form novalidate action="#" method="post">
                     <label for="name">Your Name</label>
                     <input
                         type="text"
@@ -182,51 +155,45 @@
                         placeholder="Enter your name"
                         required
                     >
-
+                    <label for="tel">Your phone</label>
+                    <input
+                        type="tel"
+                        id="tel"
+                        name="tel"
+                        placeholder="+7 777 123-45-67"
+                        required
+                    >
                     <label for="email">Your Email</label>
                     <input
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="Enter your email"
+                        placeholder="name@example.com"
                         required
                     >
-
                     <label for="message">Your Message</label>
                     <textarea
                         id="message"
                         name="message"
                         placeholder="Write your question here..."
                         required
-                    ></textarea>
-
+                    >
+                    </textarea>
                     <button type="submit">Send Message</button>
-
                 </form>
-
             </div>
-
-
             <div class="map-container">
-
                 <h2>Find Us</h2>
-
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.9211146228386!2d76.8680472650274!3d43.21465991511681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883685804a93795%3A0x38849e5598fa1531!2z0J3QsNGA0YXQvtC3!5e0!3m2!1sru!2skz!4v1792083001482!5m2!1sru!2skz" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
             </div>
-
         </section>
-
     </main>
-
-
     <footer class="footer">
         <div class="footer-inner">
             <div class="footer-col">
                 <a href="index.html" class="footer-home">Coffee shop</a>
                 <p>A cozy shop in Almaty</p>
             </div>
-
             <nav class="footer-col">
                 <h4>Pages</h4>
                 <a href="index.html">Home</a>
@@ -235,7 +202,6 @@
                 <a href="delivery.html">Delivery</a>
                 <a href="history.html">About us</a>
             </nav>
-
             <div class="footer-col">
                 <h4>Contacts</h4>
                 <address>55 Oraza Zhandosova Street, Almaty, Kazakhstan</address>
@@ -243,7 +209,7 @@
                 <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
             </div>
         </div>
-  </footer>
-
+    </footer>
 </body>
+
 </html>
