@@ -38,6 +38,7 @@ h2 {
   padding: 40px 56px;
   background-color: #8ab09c;
   border-radius: 12px;
+  
 }
 
 .section1-text {
@@ -96,8 +97,8 @@ h2 {
 }
 
 .popular-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-direction: row;
   gap: 24px;
 }
 
@@ -112,6 +113,8 @@ h2 {
 }
 
 .drink {
+  flex: 1;
+  min-width: 0;
   background: #ffffff;
   border-radius: 8px;
   padding: 20px;
@@ -205,19 +208,16 @@ h2 {
 }
 
 .section4 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  display: block;
 }
 
-.section4 > h2 {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
+.section4-title {
+  margin-bottom: 24px;
 }
 
-.aboutus,
-.delivery {
+.section4-cards {
   display: flex;
+  gap: 24px;
 }
 
 .aboutus-art,
@@ -316,12 +316,336 @@ address {
 
   .popular-cards,
   .section4{
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .section3 {
     flex-direction: column;
     text-align: center;
     padding: 32px 20px;
+  }
+}
+
+/*ТЕМНАЯ ТЕМА*/
+body.dark-theme .section1,
+body.dark-theme .aboutus-art {
+  background-color: #26382d;
+  color: var(--ink);
+}
+
+body.dark-theme .section1-label {
+  background-color: #14110f;
+  color: var(--ink);
+}
+
+body.dark-theme .popular2 p,
+body.dark-theme .drink-text {
+  color: var(--muted);
+}
+
+body.dark-theme .drink,
+body.dark-theme .delivery-art {
+  background-color: var(--white);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-theme .drink-img {
+  background-color: #28211c;
+}
+
+body.dark-theme .section3 {
+  background-color: #1e1916;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+body.dark-theme .aboutus-text,
+body.dark-theme .delivery-title {
+  color: var(--green);
+}
+
+body.dark-theme .aboutus-link,
+body.dark-theme .delivery-link {
+  color: var(--ink);
+}
+
+body.dark-theme .aboutus-link:hover,
+body.dark-theme .delivery-link:hover {
+  color: var(--orange);
+}
+
+/* =====================================================================
+   Midterm 2 · my features: cards from JSON + filter + search + sort
+   ===================================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* filter buttons, search and sort */
+.drinks-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.filter-buttons,
+.drinks-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  font-family: "Nunito", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #ef852f;
+}
+
+.filter-btn.active {
+  color: white;
+  background: #ef852f;
+  border-color: #ef852f;
+}
+
+.drink-search,
+.drink-sort {
+  height: 42px;
+  padding: 0 14px;
+  font-family: "Nunito", sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.drink-search {
+  width: 220px;
+}
+
+.filter-btn:focus-visible,
+.drink-search:focus,
+.drink-sort:focus {
+  outline: 2px solid #ef852f;
+  outline-offset: 2px;
+}
+
+/* "Loading…", error and "Nothing found" messages */
+.cards-status,
+.cards-empty {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--white);
+  border-radius: 8px;
+}
+
+.cards-status.error {
+  color: #a33b12;
+  background: #fde8dc;
+}
+
+/* the cards grid (10 cards, so a grid instead of one row) */
+.popular-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.drink {
+  display: flex;
+  flex-direction: column;
+}
+
+.drink-tag {
+  align-self: flex-start;
+  padding: 2px 10px;
+  margin-bottom: 8px;
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #305d3b;
+  background: #e2eae0;
+  border-radius: 999px;
+}
+
+.drink .drink-price {
+  margin-top: auto;
+}
+
+.drink-price s {
+  margin-left: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* dark theme for my parts (the class comes from common.js) */
+body.dark-theme .drink-tag {
+  color: #cfe3d4;
+  background: #26382d;
+}
+
+body.dark-theme .cards-status.error {
+  color: #ffb894;
+  background: #4a2a1c;
+}
+
+@media (max-width: 1024px) {
+  .popular-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .drinks-tools,
+  .drinks-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .drink-search {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   Tablet / iPad (769px – 1024px and 561px – 768px)
+   ===================================================================== */
+
+/* iPad landscape and iPad Air/Pro portrait: header in one line */
+@media (min-width: 769px) and (max-width: 1024px) {
+  body header {
+    padding: 14px 32px;
+    gap: 16px;
+  }
+
+  header .logo {
+    width: auto;
+  }
+
+  header .theme-toggle-btn {
+    margin-left: 0;
+    width: 42px;
+    height: 42px;
+  }
+
+  header nav ul {
+    flex-wrap: nowrap;
+    gap: 18px;
+  }
+
+  header .nav-link {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 32px 24px 56px;
+    gap: 56px;
+  }
+
+  .section1 {
+    padding: 40px 36px;
+  }
+
+  .section1-title {
+    font-size: 36px;
+  }
+
+  /* filters on one line, search + sort on the next line */
+  .drinks-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .drinks-controls {
+    flex-wrap: nowrap;
+  }
+
+  .drink-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .drink-sort {
+    width: 220px;
+  }
+}
+
+/* iPad mini / small tablets portrait: 2 columns of cards */
+@media (min-width: 561px) and (max-width: 768px) {
+  .popular-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .drink {
+    padding: 16px;
+  }
+
+  .drinks-controls {
+    flex-direction: row;
+  }
+
+  .drink-search {
+    flex: 1;
+  }
+
+  .drink-sort {
+    width: 200px;
+  }
+
+  .section1-img img {
+    max-width: 240px;
+  }
+}
+
+/* phones: 1 column */
+@media (max-width: 560px) {
+  .popular-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* iPad landscape (1024px): 3 cards in a row */
+@media (min-width: 900px) and (max-width: 1024px) {
+  .popular-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* tablets portrait: hero text uses the full width */
+@media (max-width: 768px) {
+  .section1-text {
+    width: 100%;
   }
 }
