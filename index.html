@@ -13,32 +13,46 @@
  
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/index.js" defer></script>
 
 </head>
 <body>
- <header>
-    <div class="logo">
-      <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
-    </div>
-
-    <input type="checkbox" id="burger-toggle" class="burger-checkbox">
-
-    <label for="burger-toggle" class="burger-btn" aria-label="Open menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </label>
-
-    <nav class="nav-menu">
-      <ul>
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="menu.html" class="nav-link">Menu</a></li>
-        <li><a href="discounts.html" class="nav-link active">Discounts</a></li>
-        <li><a href="delivery.html" class="nav-link">Delivery</a></li>
-        <li><a href="history.html" class="nav-link">About us</a></li>
-      </ul>
-    </nav>
+  <header>
+        <div class="logo">
+        <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon-light.png" data-dark-src="images/logo-icon-dark.png" class="logo-icon" alt=""></a>
+        </div>
+        <button
+            type="button"
+            class="burger-btn"
+            aria-expanded="false"
+            aria-label="Open menu"
+        >☰</button>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="discounts.html" class="nav-link">Discounts</a></li>
+                <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+                <li><a href="history.html" class="nav-link">About us</a></li>
+            </ul>
+        </nav>
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Переключить тему"
+            title="Переключить тему"
+        >
+        <img
+            id="theme-toggle-icon"
+            src="images/dark-logo.png"
+            data-dark-icon="images/light-logo.png"
+            alt="Переключатель темы"
+        >
+        </button>  
   </header>
+
 
   <main>
     <section class="section1">
@@ -60,28 +74,37 @@
         <a href="menu.html" class="menu-link">View menu</a>
       </div>
 
-      <div class="popular-cards">
-        <article class="drink">
-          <img src="images/cappuccino.svg" alt="Cappuccino" class="drink-img">
-          <h3>Cappuccino</h3>
-          <p class="drink-text">Espresso and silky milk</p>
-          <p class="drink-price">1 000 ₸</p>
-        </article>
+      <div class="drinks-tools">
+        <div class="filter-buttons" role="group" aria-label="Filter drinks by category">
+          <button type="button" class="filter-btn active" data-category="all">All</button>
+          <button type="button" class="filter-btn" data-category="coffee">Coffee</button>
+          <button type="button" class="filter-btn" data-category="cold">Cold</button>
+          <button type="button" class="filter-btn" data-category="tea">Tea</button>
+          <button type="button" class="filter-btn" data-category="seasonal">Seasonal</button>
+          <button type="button" class="filter-btn" data-category="dessert">Desserts</button>
+        </div>
 
-        <article class="drink">
-          <img src="images/raf.svg" alt="Lavender raf" class="drink-img">
-          <h3>Lavender raf</h3>
-          <p class="drink-text">Cream, vanilla and lavender</p>
-          <p class="drink-price">2 500 ₸</p>
-        </article>
+        <div class="drinks-controls">
+          <label for="drink-search" class="visually-hidden">Search drinks</label>
+          <input type="search" id="drink-search" class="drink-search" placeholder="Search drinks…" autocomplete="off">
 
-        <article class="drink">
-          <img src="images/matcha.svg" alt="Matcha latte" class="drink-img">
-          <h3>Matcha latte</h3>
-          <p class="drink-text">Matcha with oat milk</p>
-          <p class="drink-price">2 000 ₸</p>
-        </article>
+          <label for="drink-sort" class="visually-hidden">Sort drinks</label>
+          <select id="drink-sort" class="drink-sort">
+            <option value="default">Sort: popular</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name-asc">Name: A → Z</option>
+            <option value="name-desc">Name: Z → A</option>
+          </select>
+        </div>
       </div>
+
+      <p class="cards-status" id="cards-status" aria-live="polite">Loading…</p>
+
+      <!-- the cards are created by js/index.js from data/items.json -->
+      <div class="popular-cards" id="drink-cards"></div>
+
+      <p class="cards-empty hidden" id="cards-empty">Nothing found. Try another word or category.</p>
     </section>
 
     <section class="section3">
@@ -97,9 +120,9 @@
     </section>
 
     <section class="section4">
-      <h2>Get to know us</h2>
+      <h2 class="section4-title">Get to know us</h2>
 
-      <div class="aboutus">
+      <div class="section4-cards">
         <article class="aboutus-art">
           <p class="aboutus-text">About us</p>
           <h2 class="aboutus-h2">since 2020</h2>
@@ -107,9 +130,7 @@
           <p>We roast our own beans and bake pastries every morning.</p>
           <a href="history.html" class="aboutus-link">Our story</a>
         </article>
-      </div>
 
-      <div class="delivery">
         <article class="delivery-art">
           <p class="delivery-title">Delivery</p>
           <h3>Coffee to your door in 30–45 min</h3>
