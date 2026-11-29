@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<circle cx="208" cy="214" r="170" fill="#2E3A30" opacity=".15"/>
+<circle cx="200" cy="200" r="170" fill="#F1EADF"/>
+<circle cx="200" cy="200" r="148" fill="none" stroke="#E2D8C6" stroke-width="3"/>
+<rect x="296" y="182" width="84" height="36" rx="18" fill="#FBF8F2" stroke="#E2D8C6" stroke-width="3"/>
+<circle cx="200" cy="200" r="122" fill="#FBF8F2" stroke="#E2D8C6" stroke-width="3"/>
+<circle cx="200" cy="200" r="104" fill="#D1813F"/>
+<path d="M200 266 C150 232 118 202 138 166 C153 140 188 144 200 172 C212 144 247 140 262 166 C282 202 250 232 200 266 Z" fill="#F7E4CC"/>
+<path d="M200 150 C190 140 186 130 192 118" fill="none" stroke="#F7E4CC" stroke-width="6" stroke-linecap="round"/><circle cx="190" cy="190" r="3" fill="#7A4220"/><circle cx="210" cy="205" r="3" fill="#7A4220"/><circle cx="200" cy="225" r="3" fill="#7A4220"/><circle cx="178" cy="215" r="3" fill="#7A4220"/><circle cx="222" cy="185" r="3" fill="#7A4220"/><circle cx="205" cy="245" r="3" fill="#7A4220"/><circle cx="185" cy="240" r="3" fill="#7A4220"/>
+</svg>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The best coffee shop page">
+  <title>Coffee shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
+  rel="stylesheet">
+ 
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+ <header>
+    <div class="logo">
+      <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
+    </div>
+
+    <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+
+    <label for="burger-toggle" class="burger-btn" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link">Menu</a></li>
+        <li><a href="discounts.html" class="nav-link active">Discounts</a></li>
+        <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+        <li><a href="history.html" class="nav-link">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section1">
+      <div class="section1-text">
+        <p class="section1-label">Coffee shop in Almaty</p>
+        <h1 class="section1-title">Coffee you fall in love with at first sip</h1>
+        <p class="section1-subtitle">Freshly roasted beans and homemade pastries.</p>
+        <a href="menu.html" class="btn">View menu</a>
+      </div>
+      <div class="section1-img">
+        <img src="images/hero.svg" alt="Cup of cappuccino">
+      </div>
+    </section>
+
+    <section class="section2">
+      <div class="popular2">
+        <h2>Popular drinks</h2>
+        <p>Classic and signature drinks for every taste</p>
+        <a href="menu.html" class="menu-link">View menu</a>
+      </div>
+
+      <div class="popular-cards">
+        <article class="drink">
+          <img src="images/cappuccino.svg" alt="Cappuccino" class="drink-img">
+          <h3>Cappuccino</h3>
+          <p class="drink-text">Espresso and silky milk</p>
+          <p class="drink-price">1 000 ₸</p>
+        </article>
+
+        <article class="drink">
+          <img src="images/raf.svg" alt="Lavender raf" class="drink-img">
+          <h3>Lavender raf</h3>
+          <p class="drink-text">Cream, vanilla and lavender</p>
+          <p class="drink-price">2 500 ₸</p>
+        </article>
+
+        <article class="drink">
+          <img src="images/matcha.svg" alt="Matcha latte" class="drink-img">
+          <h3>Matcha latte</h3>
+          <p class="drink-text">Matcha with oat milk</p>
+          <p class="drink-price">2 000 ₸</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section3">
+      <p class="hot-circle">Hot!</p>
+      <div class="hot-text">
+        <h2>New this season — pumpkin latte</h2>
+        <p>Spiced pumpkin, cinnamon and nutmeg. Only until the end of November.</p>
+      </div>
+      <div class="hot-action">
+        <p class="hot-price">1 800 ₸ <s>2 200 ₸</s></p>
+        <a href="discounts.html" class="btn">Try it</a>
+      </div>
+    </section>
+
+    <section class="section4">
+      <h2>Get to know us</h2>
+
+      <div class="aboutus">
+        <article class="aboutus-art">
+          <p class="aboutus-text">About us</p>
+          <h2 class="aboutus-h2">since 2020</h2>
+          <h3>A small coffee shop with a big heart</h3>
+          <p>We roast our own beans and bake pastries every morning.</p>
+          <a href="history.html" class="aboutus-link">Our story</a>
+        </article>
+      </div>
+
+      <div class="delivery">
+        <article class="delivery-art">
+          <p class="delivery-title">Delivery</p>
+          <h3>Coffee to your door in 30–45 min</h3>
+          <p>Free delivery for orders from 5 000 ₸.</p>
+          <a href="delivery.html" class="delivery-link">Delivery terms →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a href="index.html" class="footer-home">Coffee shop</a>
+        <p>A cozy shop in Almaty</p>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="discounts.html">Discounts</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="history.html">About us</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <address>55 Oraza Zhandosova Street, Almaty, Kazakhstan</address>
+        <a href="tel:+77270000000">+7 727 000 00 00</a>
+        <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discounts and coupons of the coffee shop">
+  <title>Discounts - Coffee shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/discount.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
+    </div>
+
+    <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+
+    <label for="burger-toggle" class="burger-btn" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link">Menu</a></li>
+        <li><a href="discounts.html" class="nav-link active">Discounts</a></li>
+        <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+        <li><a href="history.html" class="nav-link">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="intro-text">
+        <p class="intro-label">Offers for you</p>
+        <h1 class="intro-title">Discounts and coupons</h1>
+        <p class="intro-subtitle">Choose an offer, take a coupon and show it at the counter.</p>
+      </div>
+      <p class="intro-circle">up to<br>-25%</p>
+    </section>
+
+    <section class="discounts">
+      <div class="discounts-head">
+        <h2>Current offers</h2>
+        <p>Pick an offer and save on your favourite drinks</p>
+        <a href="#coupons" class="menu-link">Get coupons</a>
+      </div>
+
+      <div class="discounts-cards">
+        <article class="drink">
+          <p class="drink-badge">-25%</p>
+          <img src="images/croissant.svg" alt="Croissant" class="drink-img">
+          <h3>Morning combo</h3>
+          <p class="drink-text">Any coffee and a croissant, weekdays 8:00–11:00</p>
+          <p class="drink-price">1 500 ₸ <s>2 000 ₸</s></p>
+        </article>
+
+        <article class="drink">
+          <p class="drink-badge">2 for 1</p>
+          <img src="images/two-cups.svg" alt="Two cups of matcha latte" class="drink-img">
+          <h3>Matcha for two</h3>
+          <p class="drink-text">Buy one matcha latte and get the second one free, Monday to Wednesday</p>
+          <p class="drink-price">2 000 ₸</p>
+        </article>
+
+        <article class="drink">
+          <p class="drink-badge">-15%</p>
+          <img src="images/student.svg" alt="Notebook and a cup of coffee" class="drink-img">
+          <h3>Student day</h3>
+          <p class="drink-text">15% off your order every Friday with a student card</p>
+          <p class="drink-price">from 1 200 ₸</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="coupons" id="coupons">
+      <h2>Coupons</h2>
+
+      <div class="coupons-list">
+        <article class="coupon">
+          <p class="coupon-value">-500 ₸</p>
+          <div class="coupon-text">
+            <h3>First visit</h3>
+            <p>For any order from 2 500 ₸</p>
+            <p class="coupon-code">HELLO500</p>
+          </div>
+          <a href="#thanks" class="btn">Use in store</a>
+        </article>
+
+        <article class="coupon">
+          <p class="coupon-value">Free dessert</p>
+          <div class="coupon-text">
+            <h3>Sweet bonus</h3>
+            <p>A cheesecake slice with any two drinks</p>
+            <p class="coupon-code">SWEET2</p>
+          </div>
+          <a href="#thanks" class="btn">Use in store</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="thanks" id="thanks">
+      <h2>Thank you!</h2>
+      <p>We are waiting for you in the store.</p>
+      <a href="menu.html" class="btn">View menu</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a href="index.html" class="footer-home">Coffee shop</a>
+        <p>A cozy shop in Almaty</p>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="discount.html">Discounts</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="history.html">About us</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <address>55 Oraza Zhandosova Street, Almaty, Kazakhstan</address>
+        <a href="tel:+77270000000">+7 727 000 00 00</a>
+        <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

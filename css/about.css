@@ -1,0 +1,283 @@
+
+/*СЕКЦИЯ история*/
+.story {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+    padding: 80px;
+}
+
+.story-text {
+    flex: 1;
+    
+}
+.quote-block {
+    border-top: 2px solid var(--green);
+    border-bottom: 2px solid var(--green);
+    margin-top: 50px;
+}
+.quote-block .quote {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+
+.story h1 {
+    color: var(--green);
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.story p {
+    font-size: 18px;
+    margin-bottom:18px;
+}
+
+
+.story-image {
+    flex: 1;
+    
+}
+
+.story-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* СЕКЦИЯ прицнипы*/
+
+.principles {
+    padding: 70px 10px;
+    background-color: var(--green-soft);
+    color: var(--white);
+}
+
+.principles-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.principles h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.principles-heading p {
+    color: var(--white);
+    font-size: 30px;
+    font-style: italic;
+}
+
+.principles-all {
+    display: flex;
+    gap: 28px;
+    margin-top: 35px;
+
+}
+
+.principle-card {
+    width: 33%;
+    background-color: var(--green);
+    color: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.principle-card:hover {
+    transform: translateY(-5px);
+}
+
+.principle-card h3 {
+    color: var(--white);
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.principle-card p {
+    font-size: 17px;
+    text-align: center;
+    padding:0px 20px 10px;
+    
+    
+}
+.principle-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+
+}
+.menu-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.menu-button a {
+    display: inline-block;
+    background-color: var(--orange);
+    color: var(--white);
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.menu-button a:hover {
+    background-color: var(--orange-dark);
+}
+
+/*СЕКЦИЯ статистики*/
+.statistics {
+    /*display: flex;*/
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+
+
+.statistic {
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    min-height: 100px;
+    gap: 45px;
+    transition: padding 0.4s ease;
+    cursor: pointer;
+}
+
+.statistic-number {
+    font-family: Georgia, serif;
+    font-size: clamp(70px, 13vw, 180px);
+    line-height: 1;
+    color: var(--muted);
+    transition: color 0.4s ease;
+}
+
+.statistic p {
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-align: right;
+    color: var(--ink);
+    transition: color 0.4s ease;
+}
+
+.statistic:hover  {
+    padding-left: 60px;
+    
+}
+
+.statistic:hover .statistic-number,.statistic:hover p {
+    color: var(--orange);
+}
+
+
+
+
+
+/*планшик*/
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+
+    .story {
+        gap: 30px;
+        padding: 60px ;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .story h1 {
+        font-size: 36px;
+    }
+
+    .story-image img {
+        width: 100%;
+    }
+
+    .principles {
+        padding: 60px;
+    }
+
+    .principles-all {
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+    }
+
+    .principle-card {
+        width: 45%;
+    }
+
+    .principle-card h3 {
+        font-size: 21px;
+    }
+
+}
+
+    /*телефон*/
+
+@media (max-width: 768px) {
+
+    .story {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+        padding: 45px 5%;
+    }
+
+    .story h1 {
+        font-size: 33px;
+    }
+
+    .story p {
+        font-size: 17px;
+    }
+
+    .story-image img {
+        height: 280px;
+    }
+
+    .principles {
+        padding: 45px 6%;
+    }
+
+    .principles-heading {
+        margin-bottom: 30px;
+    }
+
+    .principles h2 {
+        font-size: 30px;
+    }
+
+    .principles-heading p {
+        font-size: 17px;
+    }
+
+    .principles-all {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .principle-card {
+        width: 100%;
+    }
+
+    .principle-card h3 {
+        font-size: 23px;
+    }
+   
+
+}
