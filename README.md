@@ -12,6 +12,8 @@ Website: https://aliyusha0.github.io/coffee-shop/
 | Extra · Sort by price and name | Akimbayeva Aliya | Home | js/index.js |
 | Bonus · fetch from data/items.json | Akimbayeva Aliya | Home | js/index.js |
 
+Form Input Validation (real-time field checks, error messages, and submission handling) - *Yelizaveta* - Delivery page (delivery.html)
+
 
 ## Notes
 - The burger menu, dark theme, common.js, styles.css and the logos are team work.
