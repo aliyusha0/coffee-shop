@@ -1,4 +1,6 @@
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -25,6 +27,7 @@ main {
 }
 
 section h2 {
+    margin-top: 0;
     margin-bottom: 20px;
     color: var(--green);
     font-size: clamp(27px, 3vw, 36px);
@@ -32,7 +35,7 @@ section h2 {
 
 .faq-section {
     display: flex;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 45px;
     padding: 35px 7%;
 }
@@ -220,6 +223,11 @@ section h2 {
     border-color: var(--green);
 }
 
+.contact-form input.input-error,
+.contact-form textarea.input-error {
+    border-color: #c0392b;
+}
+
 .contact-form textarea {
     min-height: 130px;
     resize: vertical;
@@ -238,6 +246,44 @@ section h2 {
 
 .contact-form button:hover {
     background-color: var(--orange-dark);
+}
+
+.field-error {
+    display: none;
+    margin-top: 6px;
+    color: #c0392b;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.field-error.visible {
+    display: block;
+}
+
+.contact-form button[type="submit"] {
+    display: block;
+    margin-top: 18px;
+}
+
+.char-counter {
+    margin-top: 4px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.char-counter.near-limit {
+    color: var(--orange-dark);
+    font-weight: 700;
+}
+
+.form-status.success {
+    margin-top: 14px;
+    padding: 12px;
+    color: var(--green);
+    background-color: var(--white);
+    border-radius: 7px;
+    font-weight: 600;
 }
 
 .map-container iframe {
