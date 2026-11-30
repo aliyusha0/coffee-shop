@@ -13,6 +13,7 @@ Website: https://aliyusha0.github.io/coffee-shop/
 | Bonus · fetch from data/items.json | Akimbayeva Aliya | Home | js/index.js |
 
 Form Input Validation (real-time field checks, error messages, and submission handling) - *Yelizaveta* - Delivery page (delivery.html)
+FAQ Feature (expandable question-and-answer items where opening one automatically closes the others) - *Yelizaveta* - Delivery page (delivery.html)
 
 
 ## Notes
