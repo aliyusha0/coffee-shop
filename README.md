@@ -12,8 +12,12 @@ Website: https://aliyusha0.github.io/coffee-shop/
 | Extra · Sort by price and name | Akimbayeva Aliya | Home | js/index.js |
 | Bonus · fetch from data/items.json | Akimbayeva Aliya | Home | js/index.js |
 
-Form Input Validation (real-time field checks, error messages, and submission handling) - *Yelizaveta* - Delivery page (delivery.html)
-FAQ Feature (expandable question-and-answer items where opening one automatically closes the others) - *Yelizaveta* - Delivery page (delivery.html)
+## Midterm 2 features
+
+### Delivery Page (delivery.html) - Yelizaveta Kolkova
+- Interactive FAQ accordion (one item open at a time)
+- Payment methods loaded from JSON via fetch()
+- Contact form with validation and a 300-character counter
 
 
 ## Notes
