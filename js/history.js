@@ -77,6 +77,7 @@ document.addEventListener("keydown", function(event) {
 
 
 
+
 // Get modal elements
 const modal = document.querySelector("#principle-modal");
 const modalTitle = document.querySelector("#modal-title");
