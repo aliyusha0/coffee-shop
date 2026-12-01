@@ -9,10 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/discount.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="mainstyle.css">
+  <link rel="stylesheet" href="discount.css">
+  <script src="js/discount.js" defer></script>
 </head>
 <body>
+
   <header>
     <div class="logo">
       <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
@@ -30,12 +32,13 @@
       <ul>
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="menu.html" class="nav-link">Menu</a></li>
-        <li><a href="discounts.html" class="nav-link active">Discounts</a></li>
+        <li><a href="discount.html" class="nav-link active">Discounts</a></li>
         <li><a href="delivery.html" class="nav-link">Delivery</a></li>
         <li><a href="history.html" class="nav-link">About us</a></li>
       </ul>
     </nav>
   </header>
+
   <main>
     <section class="intro">
       <div class="intro-text">
@@ -77,6 +80,69 @@
           <p class="drink-text">15% off your order every Friday with a student card</p>
           <p class="drink-price">from 1 200 ₸</p>
         </article>
+      </div>
+    </section>
+
+    <section class="countdown" id="countdown">
+      <h2>Offers end in</h2>
+      <p class="countdown-note">Morning combo, Matcha for two and Student day are valid until 31 December.</p>
+      <div class="countdown-boxes">
+        <div class="countdown-box">
+          <span class="countdown-number" id="countdown-days">0</span>
+          <span class="countdown-label">days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="countdown-hours">0</span>
+          <span class="countdown-label">hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="countdown-minutes">0</span>
+          <span class="countdown-label">minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="countdown-seconds">0</span>
+          <span class="countdown-label">seconds</span>
+        </div>
+      </div>
+      <p class="countdown-message" id="countdown-message"></p>
+    </section>
+
+    <section class="calculator" id="calculator">
+      <h2>Price calculator</h2>
+      <p class="calculator-note">Choose a drink, a quantity and an offer to see your total.</p>
+
+      <div class="calculator-box">
+        <div class="calculator-field">
+          <label for="calc-item">Item</label>
+          <select id="calc-item">
+            <option value="1200">Latte — 1 200 ₸</option>
+            <option value="1000">Cappuccino — 1 000 ₸</option>
+            <option value="1400">Matcha latte — 1 400 ₸</option>
+            <option value="1800">Cheesecake — 1 800 ₸</option>
+            <option value="800">Croissant — 800 ₸</option>
+          </select>
+        </div>
+
+        <div class="calculator-field">
+          <label for="calc-quantity">Quantity (1–20)</label>
+          <input type="number" id="calc-quantity" value="1" min="1" max="20">
+        </div>
+
+        <div class="calculator-field">
+          <label for="calc-discount">Offer</label>
+          <select id="calc-discount">
+            <option value="0">No offer</option>
+            <option value="25">Morning combo −25%</option>
+            <option value="15">Student day −15%</option>
+          </select>
+        </div>
+
+        <div class="calculator-result">
+          <p class="calculator-error" id="calc-error"></p>
+          <p>Without discount: <span id="calc-subtotal">1 200 ₸</span></p>
+          <p>You save: <span id="calc-saved">0 ₸</span></p>
+          <p class="calculator-total">Total: <span id="calc-total">1 200 ₸</span></p>
+        </div>
       </div>
     </section>
 
@@ -126,7 +192,7 @@
         <a href="menu.html">Menu</a>
         <a href="discount.html">Discounts</a>
         <a href="delivery.html">Delivery</a>
-        <a href="history.html">About us</a>
+        <a href="aboutus.html">About us</a>
       </nav>
 
       <div class="footer-col">
