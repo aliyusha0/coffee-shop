@@ -4,13 +4,18 @@
 // Bonus: the data is loaded with fetch + async/await, with "Loading…" and an error message
 
 // ----- elements on the page -----
-const cardsBox = document.querySelector("#drink-cards");
-const statusMessage = document.querySelector("#cards-status");
-const emptyMessage = document.querySelector("#cards-empty");
 const filterButtons = document.querySelectorAll(".filter-btn");
-const searchInput = document.querySelector("#drink-search");
-const sortSelect = document.querySelector("#drink-sort");
+const drinkSearch = document.getElementById("drink-search");
+const sortDrink = document.getElementById("drink-sort");
+const cardsStatus = document.getElementById("cards-status");
+const drinkCards = document.getElementById("drink-cards");
+const cardsEmpty = document.getElementById("cards-empty");
 
+// ----- data -----
+let allDrinks = [];          // all drinks from the JSON file
+let currentCategory = "all"; // which category button is active
+
+// turns the category code from JSON into a nice name: "tea" → "Tea"
 const categoryNames = {
   coffee: "Coffee",
   cold: "Cold",
@@ -19,18 +24,15 @@ const categoryNames = {
   dessert: "Dessert"
 };
 
-let allDrinks = [];           // all drinks from the JSON file
-let currentCategory = "all";  // which filter button is active
-
 // turns 2500 into "2 500 ₸"
 function formatPrice(price) {
   return price.toLocaleString("ru-RU") + " ₸";
 }
 
-// ===== Feature 1 · creates one card <article> for one drink object =====
-function createCard(drink) {
-  const card = document.createElement("article");
-  card.classList.add("drink");
+// ===== Feature 1 · creates one card <article> for one drink =====
+function createCards(drink) {
+  const box = document.createElement("article");
+  box.classList.add("drink");
 
   const img = document.createElement("img");
   img.src = drink.image;
@@ -45,8 +47,8 @@ function createCard(drink) {
   title.textContent = drink.name;
 
   const text = document.createElement("p");
-  text.classList.add("drink-text");
   text.textContent = drink.description;
+  text.classList.add("drink-text");
 
   const price = document.createElement("p");
   price.classList.add("drink-price");
@@ -54,33 +56,33 @@ function createCard(drink) {
 
   // if the drink has a discount, show the old price crossed out
   if (drink.oldPrice !== null) {
-    const oldPrice = document.createElement("s");
-    oldPrice.textContent = formatPrice(drink.oldPrice);
-    price.append(" ", oldPrice);
+    const s = document.createElement("s");
+    s.textContent = formatPrice(drink.oldPrice);
+    price.append(" ", s);
   }
 
-  card.append(img, tag, title, text, price);
-  return card;
+  box.append(img, tag, title, text, price);
+  return box;
 }
 
-// ===== Feature 1 · draws the cards; shows a message when nothing matches =====
+// ===== Feature 1 · shows all cards from the list; shows "Nothing found" if the list is empty =====
 function renderCards(list) {
-  cardsBox.replaceChildren(); // removes the old cards
+  drinkCards.replaceChildren(); // removes the old cards
 
   if (list.length === 0) {
-    emptyMessage.classList.remove("hidden");
+    cardsEmpty.classList.remove("hidden");
     return;
   }
 
-  emptyMessage.classList.add("hidden");
+  cardsEmpty.classList.add("hidden");
   list.forEach((drink) => {
-    cardsBox.append(createCard(drink));
+    drinkCards.append(createCards(drink));
   });
 }
 
 // ===== Feature 2 · returns a sorted copy of the list =====
 function sortDrinks(list, sortType) {
-  const sorted = [...list]; // copy, so the original order stays for "Popular"
+  const sorted = [...list]; // copy, so the original order stays for "Sort: popular"
 
   if (sortType === "price-asc") {
     sorted.sort((a, b) => a.price - b.price);
@@ -95,9 +97,9 @@ function sortDrinks(list, sortType) {
   return sorted;
 }
 
-// ===== Feature 1 + 2 · filter by category and search text, then sort and draw =====
+// ===== Feature 1 + 2 · filters by category and search, sorts, then shows the cards =====
 function updateCards() {
-  const searchText = searchInput.value.trim().toLowerCase();
+  const searchText = drinkSearch.value.trim().toLowerCase();
 
   const filtered = allDrinks.filter((drink) => {
     const matchesCategory = currentCategory === "all" || drink.category === currentCategory;
@@ -105,10 +107,11 @@ function updateCards() {
     return matchesCategory && matchesSearch;
   });
 
-  renderCards(sortDrinks(filtered, sortSelect.value));
+  renderCards(sortDrinks(filtered, sortDrink.value));
 }
 
 // ----- events -----
+// category buttons: highlight the clicked button and filter the cards
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((btn) => btn.classList.remove("active"));
@@ -118,12 +121,13 @@ filterButtons.forEach((button) => {
   });
 });
 
-searchInput.addEventListener("input", updateCards);
-sortSelect.addEventListener("change", updateCards);
+// search and sort: update the cards on every change
+drinkSearch.addEventListener("input", updateCards);
+sortDrink.addEventListener("change", updateCards);
 
 // ===== Bonus · loads the drinks from data/items.json =====
 async function loadDrinks() {
-  statusMessage.textContent = "Loading…";
+  cardsStatus.textContent = "Loading…";
 
   try {
     const response = await fetch("data/items.json");
@@ -131,11 +135,10 @@ async function loadDrinks() {
       throw new Error("Server answered " + response.status);
     }
     allDrinks = await response.json();
-    statusMessage.classList.add("hidden");
+    cardsStatus.classList.add("hidden");
     updateCards();
   } catch (error) {
-    statusMessage.textContent = "Sorry, the menu could not be loaded. Please try again later.";
-    statusMessage.classList.add("error");
+    cardsStatus.textContent = "Sorry, the menu could not be loaded.";
   }
 }
 
