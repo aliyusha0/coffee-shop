@@ -8,9 +8,12 @@ Website: https://aliyusha0.github.io/coffee-shop/
 |---|---|---|---|
 | R1 · Burger menu | Team | all pages | js/common.js |
 | R2 · Dark / light theme | Team | all pages | js/common.js, css/styles.css |
-| R3 · Drink cards from JSON + filter + search | Akimbayeva Aliya | Home | js/index.js, data/items.json |
-| Extra · Sort by price and name | Akimbayeva Aliya | Home | js/index.js |
-| Bonus · fetch from data/items.json | Akimbayeva Aliya | Home | js/index.js |
+
+## Midterm 2 features
+### Home page (index.html) - Akimbayeva Aliya
+- R3 Drink cards from JSON + filter + search ( js/index.js, data/items.json )
+- Extra  Sort by price and name ( js/index.js )
+- Bonus fetch from data/items.json (js/index.js)
 
 ## Midterm 2 features
 
@@ -18,6 +21,14 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Interactive FAQ accordion (one item open at a time)
 - Payment methods loaded from JSON via fetch()
 - Contact form with validation and a 300-character counter
+
+## Midterm 2 features
+
+### ABout us page (history.html) - Kudaibergen Dariya
+-  Added a dynamic image gallery using JSON data and fetch()
+- Implemented interactive gallery functionality using JavaScript
+- Implemented modal windows for the Principles section, displaying detailed descriptions when users click on an image
+
 
 
 ## Notes
