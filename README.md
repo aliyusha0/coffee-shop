@@ -24,6 +24,10 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Implemented interactive gallery functionality using JavaScript
 - Implemented modal windows for the Principles section, displaying detailed descriptions when users click on an image
 
+### Discount page (discount.html) - Absaliamova Kamilla
+- Extra Countdown timer to the end of the offers, updates every second (js/discount.js)
+- Extra Price calculator: price × quantity − discount, updates live on input (js/discount.js)
+
 
 ## Notes
 - The burger menu, dark theme, common.js, styles.css and the logos are team work.
