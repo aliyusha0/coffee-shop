@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
-    initContactForm();
     initCharCounter();
+    initContactForm();
     initFaqAccordion();
     initPaymentMethods();
 });
@@ -63,17 +63,19 @@ function initContactForm() {
         if (telValue === "") {
             setError(telInput, telError, "Please enter your phone number.");
             isValid = false;
-        } else if (digitsOnly.length < 12) {
+        } else if (digitsOnly.length !== 11) {
             setError(telInput, telError, "Please enter a valid phone number.");
             isValid = false;
         } else {
             setError(telInput, telError, "");
         }
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
         if (emailValue === "") {
             setError(emailInput, emailError, "Please enter your email.");
             isValid = false;
-        } else if (!emailValue.includes("@") || !emailValue.includes(".")) {
+        } else if (!emailRegex.test(emailValue) || emailValue.includes("..")) {
             setError(emailInput, emailError, "Please enter a valid email address.");
             isValid = false;
         } else {
@@ -101,6 +103,7 @@ function initContactForm() {
 
 function initCharCounter() {
     const messageInput = document.getElementById("message");
+    
     if (!messageInput) return;
 
     const maxChars = 300;
@@ -125,11 +128,13 @@ function initCharCounter() {
 
 function initFaqAccordion() {
     const faqItems = document.querySelectorAll(".faq-content details");
+
     if(faqItems.length === 0) return;
 
     for(let i = 0; i < faqItems.length; i++){
         const item = faqItems[i];
         const summary = item.querySelector("summary");
+
         if (!summary) continue;
 
         summary.addEventListener("click", function(event){
@@ -157,19 +162,22 @@ function initPaymentMethods() {
             if (!response.ok) {
                 throw new Error("Ошибка загрузки");
             }
+
             return response.json();
         })
         .then(function (data) {
+            if (!data || !Array.isArray(data.paymentMethods)) return;
+
             const methods = data.paymentMethods;
 
             for (let i = 0; i < items.length; i++) {
                 if (!methods[i]) break;
-
                 items[i].querySelector(".payment-number").textContent = methods[i].number;
                 items[i].querySelector(".payment-info h3").textContent = methods[i].title;
                 items[i].querySelector(".payment-info p").textContent = methods[i].description;
             }
         })
+
         .catch(function (error) {
             console.log(error);
         });
