@@ -19,6 +19,14 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Payment methods loaded from JSON via fetch()
 - Contact form with validation and a 300-character counter
 
+## Midterm 2 features
+
+### ABout us page (history.html) - Kudaibergen Dariya
+-  Added a dynamic image gallery using JSON data and fetch()
+- Implemented interactive gallery functionality using JavaScript
+- Implemented modal windows for the Principles section, displaying detailed descriptions when users click on an image
+
+
 
 ## Notes
 - The burger menu, dark theme, common.js, styles.css and the logos are team work.
