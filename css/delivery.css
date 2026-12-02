@@ -49,7 +49,7 @@ section h2 {
     display: block;
     width: 100%;
     height: 100%;
-    max-height: 500px;
+    max-height: 555px;
     object-fit: cover;
     border-radius: 12px;
 }
@@ -81,26 +81,25 @@ section h2 {
     display: none;
 }
 
-.faq-content summary::after {
-    content: '';
+.faq-content summary::after,
+.faq-content summary::before {
+    content: "";
     position: absolute;
     top: 50%;
-    right: 5px;
-    width: 12px;
-    height: 2px;
     background-color: currentColor;
     transform: translateY(-50%);
 }
 
+.faq-content summary::after {
+    right: 5px;
+    width: 12px;
+    height: 2px;
+}
+
 .faq-content summary::before {
-    content: '';
-    position: absolute;
-    top: 50%;
     right: 10px;
     width: 2px;
     height: 12px;
-    background-color: currentColor;
-    transform: translateY(-50%);
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -184,7 +183,7 @@ section h2 {
 .contact-section {
     display: flex;
     align-items: flex-start;
-    gap: 40px;
+    gap: 55px;
     padding: 35px 7%;
 }
 
@@ -260,15 +259,6 @@ section h2 {
     display: block;
 }
 
-body.dark-theme .field-error {
-    color: #ff7b6b;
-}
-
-.contact-form button[type="submit"] {
-    display: block;
-    margin-top: 18px;
-}
-
 .char-counter {
     margin-top: 4px;
     text-align: right;
@@ -293,10 +283,11 @@ body.dark-theme .field-error {
 .map-container iframe {
     display: block;
     width: 100%;
-    height: 400px;
+    height: 350px;
     border: 0;
     border-radius: 12px;
 }
+
 .location-details {
     margin-bottom: 15px;
     background-color: var(--paper);
@@ -312,18 +303,19 @@ body.dark-theme .field-error {
     font-size: 17px;
 }
 
-.location-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
 .location-row:first-child {
     padding-top: 0;
 }
 
+.location-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
 .location-label {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--green);
+    opacity: 0.9;
 }
 
 .location-row a {
@@ -335,19 +327,45 @@ body.dark-theme .field-error {
     color: var(--orange-dark);
 }
 
+body.dark-theme #payment-methods,
+body.dark-theme .faq-content details {
+    background-color: var(--white);
+    border-color: var(--line);
+}
+
+body.dark-theme .payment-item:hover {
+    background-color: #28211c;
+}
+
+body.dark-theme .contact-form input,
+body.dark-theme .contact-form textarea {
+    background-color: #191512;
+    color: var(--ink);
+    border-color: #463930;
+}
+
+body.dark-theme .contact-form input::placeholder,
+body.dark-theme .contact-form textarea::placeholder {
+    color: #8f806e;
+}
+
+body.dark-theme .field-error {
+    color: #ff7b6b;
+}
+
+body.dark-theme .location-label {
+    color: AntiqueWhite;
+    opacity: 0.8;
+}
+
 @media (min-width: 769px) and (max-width: 1024px) {
     .faq-section,
     .contact-section {
         gap: 25px;
     }
 
-    .payment-item {
-        gap: 18px;
-    }
-
-    .faq-section,
-    .contact-section {
-        gap: 25px;
+    .faq-content {
+        flex: 1;
     }
 
     .payment-item {
@@ -357,6 +375,10 @@ body.dark-theme .field-error {
     .location-row {
         flex-direction: column;
         gap: 2px;
+    }
+
+    .map-container iframe {
+        height: 257px;
     }
 }
 

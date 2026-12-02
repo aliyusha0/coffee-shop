@@ -224,34 +224,6 @@ body.dark-theme .theme-toggle-btn:hover {
   border-color: var(--orange-dark);
 }
 
-body.dark-theme #payment-methods,
-body.dark-theme .faq-content details {
-  background-color: var(--white);
-  border-color: var(--line);
-}
-
-body.dark-theme .payment-item:hover {
-  background-color: #28211c;
-}
-
-body.dark-theme .contact-form input,
-body.dark-theme .contact-form textarea {
-  background-color: #191512;
-  color: var(--ink);
-  border-color: #463930;
-}
-
-body.dark-theme .contact-form input::placeholder,
-body.dark-theme .contact-form textarea::placeholder {
-  color: #8f806e;
-}
-
-body.dark-theme .contact-form input:focus,
-body.dark-theme .contact-form textarea:focus {
-  border-color: var(--green);
-}
-
-
 @media (max-width: 768px) {
   header {
     position: relative;
