@@ -15,9 +15,9 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Bonus fetch from data/items.json (js/index.js)
 
 ### Delivery Page (delivery.html) - Yelizaveta Kolkova
-- Interactive FAQ accordion (one item open at a time)
-- Payment methods loaded from JSON via fetch()
-- Contact form with validation and a 300-character counter
+- Interactive FAQ accordion, one item open at a time (js/delivery.js) 
+- Payment methods loaded from JSON via fetch() (js/delivery.js, data/delivery.json)
+- Contact form with validation and a 300-character counter (js/delivery.js)
 
 ### About us page (history.html) - Kudaibergen Dariya
 -  Added a dynamic image gallery using JSON data and fetch()
