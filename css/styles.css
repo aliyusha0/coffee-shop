@@ -193,7 +193,6 @@ nav ul {
   font-size: 24px;
 }
 
-/*ТЕМНАЯ ТЕМА*/
 body.dark-theme {
   --bg: #14110f;
   --paper: #14110f;
@@ -331,5 +330,24 @@ body.dark-theme .contact-form textarea:focus {
   .footer-inner {
     flex-direction: column;
     gap: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  header {
+    padding: 16px 24px;
+    gap: 12px;
+  }
+
+  .logo {
+    width: auto;
+  }
+
+  .theme-toggle-btn {
+    margin-left: 0;
+  }
+
+  nav ul {
+    gap: 14px;
   }
 }
