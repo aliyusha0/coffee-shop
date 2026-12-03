@@ -39,10 +39,6 @@ main {
   border-radius: var(--radius);
 }
 
-.intro-text {
-  flex:1;
-  text-align: center;
-
 .intro-label {
   display: inline-block;
   margin-bottom: 16px;
@@ -60,7 +56,6 @@ main {
 
 .intro-subtitle {
   max-width: 32rem;
-  margin: 0 auto;
   font-size: 18px;
 }
 
