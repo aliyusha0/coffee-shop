@@ -1,235 +1,353 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Delivery — Coffee Shop</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
-        rel="stylesheet">
-        <link rel="stylesheet" href="css/styles.css">
-        <link rel="stylesheet" href="css/delivery.css">
-        <script src="js/common.js" defer></script>
-        <script src="js/delivery.js" defer></script>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery — Coffee Shop</title>
 
-    <body>
-        <header>
-            <div class="logo">
-            <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon-light.png" data-dark-src="images/logo-icon-dark.png" class="logo-icon" alt=""></a>
-            </div>
-            <button
-                type="button"
-                class="burger-btn"
-                aria-expanded="false"
-                aria-label="Open menu"
-            >☰</button>
-            <nav class="nav-menu">
-                <ul>
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="menu.html" class="nav-link">Menu</a></li>
-                    <li><a href="discounts.html" class="nav-link">Discounts</a></li>
-                    <li><a href="delivery.html" class="nav-link active">Delivery</a></li>
-                    <li><a href="history.html" class="nav-link">About us</a></li>
-                </ul>
-            </nav>
-            <button
-                type="button"
-                id="theme-toggle"
-                class="theme-toggle-btn"
-                aria-label="Переключить тему"
-                title="Переключить тему"
-            >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/delivery.css">
+
+    <script src="js/common.js" defer></script>
+    <script src="js/delivery.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and navigation -->
+
+    <header>
+
+        <!-- Website logo -->
+        <div class="logo">
+            <a href="index.html" class="logo-name">
+                Coffee
+                <img
+                    src="images/logo-icon-light.png"
+                    data-dark-src="images/logo-icon-dark.png"
+                    class="logo-icon"
+                    alt=""
+                >
+            </a>
+        </div>
+
+        <!-- Mobile navigation -->
+        <button
+            type="button"
+            class="burger-btn"
+            aria-expanded="false"
+            aria-label="Open menu"
+        >
+            ☰
+        </button>
+
+        <nav class="nav-menu" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="discounts.html" class="nav-link">Discounts</a></li>
+                <li><a href="delivery.html" class="nav-link active">Delivery</a></li>
+                <li><a href="history.html" class="nav-link">About us</a></li>
+            </ul>
+        </nav>
+
+        <!-- Dark and light theme toggle -->
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+        >
             <img
                 id="theme-toggle-icon"
                 src="images/dark-logo.png"
                 data-dark-icon="images/light-logo.png"
-                alt="Переключатель темы"
+                alt=""
             >
-            </button>  
-        </header>
-        <main>
-            <h1 class="page-title">Delivery Terms</h1>
-            <section class="faq-section">
-                <div class="faq-image">
-                    <img
-                        src="images/delivery-coffee.jpg"
-                        alt="Coffee and freshly prepared drinks ready for delivery"
-                    >
-                </div>
-                <div class="faq-content">
-                    <h2>Frequently Asked Questions</h2>
-                    <details>
-                        <summary>Where do you deliver?</summary>
-                        <p>
-                            We deliver within Almaty, mainly within a 5 km radius
-                            of our coffee shop. Delivery availability depends on
-                            your address. Contact us to check your location.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>How long does delivery take?</summary>
-                        <p>
-                            Delivery usually takes 30–45 minutes.
-                            During busy hours, it may take up to 60 minutes.
-                            We will notify you if your order is delayed.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>What is the delivery cost?</summary>
-                        <p>
-                            Delivery costs approximately 500–1,000 KZT,
-                            depending on your location. Orders over 5,000 KZT
-                            may qualify for free delivery.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>What is the minimum order amount?</summary>
-                        <p>
-                            The minimum order amount is 2,000 KZT.
-                            You can order coffee, tea, and other drinks.
-                            Prices depend on the items you choose.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Can I cancel or change my order?</summary>
-                        <p>
-                            You can cancel or change your order within 5 minutes
-                            of placing it. Please contact us by phone as soon
-                            as possible. Changes may not be possible once
-                            your order has been prepared.
-                        </p>
-                    </details>
-                </div>
-            </section>
-            <section id="payment-methods">
-                <p class="section-label">SIMPLE & CONVENIENT</p>
-                <h2>Payment Methods</h2>
-                <div class="payment-list">
-                    <div class="payment-item">
-                        <span class="payment-number"></span>
-                        <img src="images/card-light-icon.png" data-dark-src="images/card-dark-icon.png"
-                        alt="Bank card"
-                        class="payment-icon">
-                        <div class="payment-info">
-                            <h3></h3>
-                            <p></p>
-                        </div>
-                    </div>
-                    <div class="payment-item">
-                        <span class="payment-number"></span>
-                        <img src="images/qr-light-icon.png" data-dark-src="images/qr-dark-icon.png"
-                        alt="QR code"
-                        class="payment-icon">
-                        <div class="payment-info">
-                            <h3></h3>
-                            <p></p>
-                        </div>
-                    </div>
-                    <div class="payment-item">
-                        <span class="payment-number"></span>
-                        <img src="images/cash-light-icon.png" data-dark-src="images/cash-dark-icon.png"
-                        alt="Cash"
-                        class="payment-icon">
-                        <div class="payment-info">
-                            <h3></h3>
-                            <p></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="contact-section">
-                <div class="contact-form">
-                    <h2>Contact Us</h2>
-                    <p>
-                        Have a question about delivery?
-                        Send us a message.
-                    </p>
-                    <form novalidate action="#" method="post">
-                        <label for="name">Your Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Enter your name"
-                            required
-                        >
-                        <label for="tel">Your phone</label>
-                        <input
-                            type="tel"
-                            id="tel"
-                            name="tel"
-                            placeholder="+7 777 123-45-67"
-                            required
-                        >
-                        <label for="email">Your Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="name@example.com"
-                            required
-                        >
-                        <label for="message">Your Message</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            placeholder="Write your question here..."
-                            required
-                        ></textarea>
-                        <button type="submit">Send Message</button>
-                    </form>
-                </div>
-                <div class="map-container">
-                    <h2>Find Us</h2>
-                    <div class="location-details">
-                        <div class="location-row">
-                            <span class="location-label">Address:</span>
-                            <span>55 Oraza Zhandosova Street, Almaty</span>
-                        </div>
-                        <div class="location-row">
-                            <span class="location-label">Working & Delivery Hours:</span>
-                            <span>Mon – Sun: 08:00 – 22:00</span>
-                        </div>
-                        <div class="location-row">
-                            <span class="location-label">Phone:</span>
-                            <a href="tel:+77270000000">+7 727 000 00 00</a>
-                        </div>
-                        <div class="location-row">
-                            <span class="location-label">Pickup:</span>
-                            <span>Available daily (ready in 15–20 min)</span>
-                        </div>
-                    </div>
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.9211146228386!2d76.8680472650274!3d43.21465991511681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883685804a93795%3A0x38849e5598fa1531!2z0J3QsNGA0YXQvtC3!5e0!3m2!1sru!2skz!4v1792083001482!5m2!1sru!2skz" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                </div>
-            </section>
-        </main>
-        <footer class="footer">
-            <div class="footer-inner">
-                <div class="footer-col">
-                    <a href="index.html" class="footer-home">Coffee shop</a>
-                    <p>A cozy shop in Almaty</p>
-                </div>
-                <nav class="footer-col">
-                    <h4>Pages</h4>
-                    <a href="index.html">Home</a>
-                    <a href="menu.html">Menu</a>
-                    <a href="discounts.html">Discounts</a>
-                    <a href="delivery.html">Delivery</a>
-                    <a href="history.html">About us</a>
-                </nav>
-                <div class="footer-col">
-                    <h4>Contacts</h4>
-                    <address>55 Oraza Zhandosova Street, Almaty, Kazakhstan</address>
-                    <a href="tel:+77270000000">+7 727 000 00 00</a>
-                    <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
-                </div>
+        </button>
+
+    </header>
+
+    <!-- Main page content -->
+
+    <main>
+
+        <h1 class="page-title">Delivery Terms</h1>
+
+        <!-- FAQ section -->
+
+        <section class="faq-section">
+
+            <div class="faq-image">
+                <img
+                    src="images/delivery-coffee.jpg"
+                    alt="Coffee and freshly prepared drinks ready for delivery"
+                >
             </div>
-        </footer>
-    </body>
 
+            <!-- Frequently asked questions -->
+            <div class="faq-content">
+                <h2 id="faq-title">Frequently Asked Questions</h2>
+
+                <details>
+                    <summary>Where do you deliver?</summary>
+                    <p>
+                        We deliver within Almaty, mainly within a 5 km radius
+                        of our coffee shop. Delivery availability depends on
+                        your address. Contact us to check your location.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How long does delivery take?</summary>
+                    <p>
+                        Delivery usually takes 30–45 minutes.
+                        During busy hours, it may take up to 60 minutes.
+                        We will notify you if your order is delayed.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>What is the delivery cost?</summary>
+                    <p>
+                        Delivery costs approximately 500–1,000 KZT,
+                        depending on your location. Orders over 5,000 KZT
+                        may qualify for free delivery.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>What is the minimum order amount?</summary>
+                    <p>
+                        The minimum order amount is 2,000 KZT.
+                        You can order coffee, tea, and other drinks.
+                        Prices depend on the items you choose.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can I cancel or change my order?</summary>
+                    <p>
+                        You can cancel or change your order within 5 minutes
+                        of placing it. Please contact us by phone as soon
+                        as possible. Changes may not be possible once
+                        your order has been prepared.
+                    </p>
+                </details>
+            </div>
+
+        </section>
+
+        <!-- Payment methods section -->
+
+        <section id="payment-methods">
+
+            <p class="section-label">SIMPLE & CONVENIENT</p>
+            <h2 id="payment-title">Payment Methods</h2>
+
+            <!-- Payment methods list -->
+            <div class="payment-list">
+
+                <!-- Bank card payment -->
+                <div class="payment-item">
+                    <span class="payment-number"></span>
+                    <img
+                        src="images/card-light-icon.png"
+                        data-dark-src="images/card-dark-icon.png"
+                        alt="Bank card"
+                        class="payment-icon"
+                    >
+                    <div class="payment-info">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- QR code payment -->
+                <div class="payment-item">
+                    <span class="payment-number"></span>
+                    <img
+                        src="images/qr-light-icon.png"
+                        data-dark-src="images/qr-dark-icon.png"
+                        alt="QR code"
+                        class="payment-icon"
+                    >
+                    <div class="payment-info">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- Cash payment -->
+                <div class="payment-item">
+                    <span class="payment-number"></span>
+                    <img
+                        src="images/cash-light-icon.png"
+                        data-dark-src="images/cash-dark-icon.png"
+                        alt="Cash"
+                        class="payment-icon"
+                    >
+                    <div class="payment-info">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact section -->
+
+        <section class="contact-section">
+
+            <!-- Contact form -->
+            <div class="contact-form">
+                <h2>Contact Us</h2>
+
+                <p>
+                    Have a question about delivery?
+                    Send us a message.
+                </p>
+
+                <form novalidate action="#" method="post">
+
+                    <!-- Name field -->
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <!-- Phone field -->
+                    <label for="tel">Your phone</label>
+                    <input
+                        type="tel"
+                        id="tel"
+                        name="tel"
+                        placeholder="+7 777 123-45-67"
+                        autocomplete="tel"
+                        required
+                    >
+
+                    <!-- Email field -->
+                    <label for="email">Your Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <!-- Message field -->
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your question here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">Send Message</button>
+
+                </form>
+            </div>
+
+            <!-- Location and map -->
+
+            <div class="map-container">
+
+                <h2>Find Us</h2>
+
+                <!-- Coffee shop contact information -->
+                <div class="location-details">
+
+                    <div class="location-row">
+                        <span class="location-label">Address:</span>
+                        <span>55 Oraza Zhandosova Street, Almaty</span>
+                    </div>
+
+                    <div class="location-row">
+                        <span class="location-label">Working & Delivery Hours:</span>
+                        <span>Mon – Sun: 08:00 – 22:00</span>
+                    </div>
+
+                    <div class="location-row">
+                        <span class="location-label">Phone:</span>
+                        <a href="tel:+77270000000">+7 727 000 00 00</a>
+                    </div>
+
+                    <div class="location-row">
+                        <span class="location-label">Pickup:</span>
+                        <span>Available daily (ready in 15–20 min)</span>
+                    </div>
+
+                </div>
+
+                <!-- Google Maps location -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.9211146228386!2d76.8680472650274!3d43.21465991511681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883685804a93795%3A0x38849e5598fa1531!2z0J3QsNGA0YXQvtC3!5e0!3m2!1sru!2skz!4v1792083001482!5m2!1sru!2skz"
+                    title="Coffee shop location on Google Maps"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <!-- Footer logo and description -->
+            <div class="footer-col">
+                <a href="index.html" class="footer-home">Coffee shop</a>
+                <p>A cozy shop in Almaty</p>
+            </div>
+
+            <!-- Footer navigation -->
+            <nav class="footer-col">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="discounts.html">Discounts</a>
+                <a href="delivery.html">Delivery</a>
+                <a href="history.html">About us</a>
+            </nav>
+
+            <!-- Footer contact information -->
+            <div class="footer-col">
+                <h4>Contacts</h4>
+                <address>
+                    55 Oraza Zhandosova Street, Almaty, Kazakhstan
+                </address>
+                <a href="tel:+77270000000">+7 727 000 00 00</a>
+                <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
 </html>
-

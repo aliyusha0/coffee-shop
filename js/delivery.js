@@ -1,9 +1,13 @@
+/* Initialize all page features */
+
 document.addEventListener("DOMContentLoaded", function () {
     initCharCounter();
     initContactForm();
     initFaqAccordion();
     initPaymentMethods();
 });
+
+/* Contact form validation */
 
 function initContactForm() {
     const form = document.querySelector(".contact-form form");
@@ -16,19 +20,27 @@ function initContactForm() {
 
     if (!nameInput || !telInput || !emailInput || !messageInput) return;
 
-    function createErrorEl(input, afterEl = input) {
+    // Create an error message element for each input
+    function createErrorEl(input) {
         const errorEl = document.createElement("div");
         errorEl.className = "field-error";
-        afterEl.insertAdjacentElement("afterend", errorEl);
+        input.insertAdjacentElement("afterend", errorEl);
         return errorEl;
     }
 
     const nameError = createErrorEl(nameInput);
     const telError = createErrorEl(telInput);
     const emailError = createErrorEl(emailInput);
-    const counterEl = document.querySelector(".char-counter");
-    const messageError = createErrorEl(messageInput, counterEl || messageInput);
+    const messageError = createErrorEl(messageInput);
 
+    // Place the message error inside the counter row
+    const counterRow = document.querySelector(".counter-row");
+
+    if (counterRow) {
+        counterRow.insertBefore(messageError, counterRow.firstChild);
+    }
+
+    // Create a message for successful submission
     const statusMessage = document.createElement("p");
     statusMessage.className = "form-status";
     form.appendChild(statusMessage);
@@ -39,6 +51,7 @@ function initContactForm() {
         input.classList.toggle("input-error", Boolean(text));
     }
 
+    // Check the form when the user submits it
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -53,6 +66,7 @@ function initContactForm() {
 
         let isValid = true;
 
+        // Validate name
         if (nameValue === "") {
             setError(nameInput, nameError, "Please enter your name.");
             isValid = false;
@@ -60,6 +74,7 @@ function initContactForm() {
             setError(nameInput, nameError, "");
         }
 
+        // Validate phone
         if (telValue === "") {
             setError(telInput, telError, "Please enter your phone number.");
             isValid = false;
@@ -70,6 +85,7 @@ function initContactForm() {
             setError(telInput, telError, "");
         }
 
+        // Validate email
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
         if (emailValue === "") {
@@ -82,6 +98,7 @@ function initContactForm() {
             setError(emailInput, emailError, "");
         }
 
+        // Validate message
         if (messageValue === "") {
             setError(messageInput, messageError, "Please enter your message.");
             isValid = false;
@@ -92,18 +109,25 @@ function initContactForm() {
             setError(messageInput, messageError, "");
         }
 
+        // Show success message
         if (isValid) {
-            statusMessage.textContent = "Thank you, " + nameValue + "! Your delivery question has been sent.";
+            statusMessage.textContent =
+                "Thank you, " + nameValue + "! Your delivery question has been sent.";
+
             statusMessage.classList.add("success");
+
             form.reset();
+
             messageInput.dispatchEvent(new Event("input"));
         }
     });
 }
 
+/* Message character counter */
+
 function initCharCounter() {
     const messageInput = document.getElementById("message");
-    
+
     if (!messageInput) return;
 
     const maxChars = 300;
@@ -112,59 +136,77 @@ function initCharCounter() {
     const counter = document.createElement("div");
     counter.className = "char-counter";
 
-    const nextEl = messageInput.nextElementSibling;
-    const anchor = nextEl && nextEl.classList.contains("field-error") ? nextEl : messageInput;
-    anchor.insertAdjacentElement("afterend", counter);
+    // Create a row below the message field
+    const counterRow = document.createElement("div");
+    counterRow.className = "counter-row";
 
+    counterRow.appendChild(counter);
+    messageInput.insertAdjacentElement("afterend", counterRow);
+
+    // Update the counter when the user types
     function updateCounter() {
         const currentLength = messageInput.value.length;
+
         counter.textContent = currentLength + "/" + maxChars;
+
+        // Highlight the counter when 250 characters are reached
         counter.classList.toggle("near-limit", currentLength >= 250);
     }
 
     updateCounter();
+
     messageInput.addEventListener("input", updateCounter);
 }
+
+/* FAQ accordion */
 
 function initFaqAccordion() {
     const faqItems = document.querySelectorAll(".faq-content details");
 
-    if(faqItems.length === 0) return;
+    if (faqItems.length === 0) return;
 
-    for(let i = 0; i < faqItems.length; i++){
+    // Add a click event to each FAQ question
+    for (let i = 0; i < faqItems.length; i++) {
         const item = faqItems[i];
         const summary = item.querySelector("summary");
 
         if (!summary) continue;
 
-        summary.addEventListener("click", function(event){
+        summary.addEventListener("click", function (event) {
             event.preventDefault();
 
             const isOpen = item.hasAttribute("open");
 
-            for(let j = 0; j < faqItems.length; j++){
+            // Close all FAQ items
+            for (let j = 0; j < faqItems.length; j++) {
                 faqItems[j].removeAttribute("open");
             }
 
-            if(!isOpen) {
+            // Open the clicked item if it was previously closed
+            if (!isOpen) {
                 item.setAttribute("open", "");
             }
         });
     }
 }
 
+/* Load payment methods from JSON */
+
 function initPaymentMethods() {
     const items = document.querySelectorAll("#payment-methods .payment-item");
+
     if (items.length === 0) return;
 
     fetch("data/payment-methods.json")
         .then(function (response) {
             if (!response.ok) {
-                throw new Error("Ошибка загрузки");
+                throw new Error("Failed to load payment methods.");
             }
 
             return response.json();
         })
+
+        // Display the payment method information
         .then(function (data) {
             if (!data || !Array.isArray(data.paymentMethods)) return;
 
@@ -172,12 +214,14 @@ function initPaymentMethods() {
 
             for (let i = 0; i < items.length; i++) {
                 if (!methods[i]) break;
+
                 items[i].querySelector(".payment-number").textContent = methods[i].number;
                 items[i].querySelector(".payment-info h3").textContent = methods[i].title;
                 items[i].querySelector(".payment-info p").textContent = methods[i].description;
             }
         })
 
+        // Handle loading errors
         .catch(function (error) {
             console.log(error);
         });

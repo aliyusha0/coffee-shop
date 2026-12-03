@@ -32,7 +32,6 @@ body {
   line-height: 1.6;
 }
 
-
 header {
   position: sticky;
   top: 0;
@@ -73,7 +72,6 @@ body.dark-theme .logo-icon {
   opacity: 0.85;
 }
 
-
 nav ul {
   margin: 0;
   padding: 0;
@@ -96,7 +94,6 @@ nav ul {
   color: var(--orange-dark);
 }
 
-
 .burger-btn {
   display: none;
   align-items: center;
@@ -112,7 +109,6 @@ nav ul {
   cursor: pointer;
   z-index: 100;
 }
-
 
 .theme-toggle-btn {
   display: inline-flex;
