@@ -5,36 +5,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu - Coffee Shop</title>
-  <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/menu.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
   rel="stylesheet">
+  <script src="js/common.js" defer></script>
 </head>
 
 <body>
   <header>
-      <div class="logo">
-        <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
-      </div>
+  <div class="logo">
+    <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon-light.png" data-dark-src="images/logo-icon-dark.png" class="logo-icon" alt=""></a>
+  </div>
 
-      <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+  <button type="button" class="burger-btn" aria-expanded="false" aria-label="Open menu">☰</button>
 
-      <label for="burger-toggle" class="burger-btn" aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
+  <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="menu.html" class="nav-link active">Menu</a></li>
+      <li><a href="discounts.html" class="nav-link">Discounts</a></li>
+      <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+      <li><a href="history.html" class="nav-link">About us</a></li>
+    </ul>
+  </nav>
 
-      <nav class="nav-menu">
-        <ul>
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="menu.html" class="nav-link active">Menu</a></li>
-          <li><a href="discounts.html" class="nav-link">Discounts</a></li>
-          <li><a href="delivery.html" class="nav-link">Delivery</a></li>
-          <li><a href="history.html" class="nav-link">About us</a></li>
-        </ul>
-      </nav>
-  </header>
+  <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle theme">
+    <img id="theme-toggle-icon" src="images/dark-logo.png" data-dark-icon="images/light-logo.png" alt="Theme switcher">
+  </button>
+</header>
   <main>
     <section class="hero">
       <div class="hero-content">
@@ -69,7 +68,7 @@
           <div class="feature">
             <span class="feature-icon">💵</span>
 
-            <a href="promotions.html" class="nav-link">Discounts</a>
+            <a href="discounts.html" class="nav-link">Discounts</a>
 
           </div>
 
