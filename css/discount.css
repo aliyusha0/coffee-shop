@@ -1,7 +1,8 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: "Nunito", Arial, sans-serif;
+  font-family: "EB Garamond", serif;
+  font-size: 18px;
   line-height: 1.5;
 }
 
@@ -444,4 +445,9 @@ main {
   .thanks h2 {
     font-size: 32px;
   }
+}
+
+.logo-name img {
+  display: inline-block;
+  vertical-align: middle;
 }
