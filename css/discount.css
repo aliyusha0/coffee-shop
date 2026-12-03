@@ -1,28 +1,7 @@
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Nunito", Arial, sans-serif;
-  line-height: 1.5;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-h1, h2, h3 {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-weight: 400;
-}
 
 h2 {
   font-size: 32px;
   margin-bottom: 12px;
-}
-
-.nav-link.active {
-  color: var(--orange-dark);
 }
 
 main {
@@ -444,4 +423,8 @@ main {
   .thanks h2 {
     font-size: 32px;
   }
+ 
+.logo-icon {
+ transform: translateY(-2px);
+}
 }

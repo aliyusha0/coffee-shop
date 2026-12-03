@@ -5,38 +5,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu - Coffee Shop</title>
-  <link rel="stylesheet" href="css/menu.css">
+
   <link rel="stylesheet" href="css/styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
-  rel="stylesheet">
+  <link rel="stylesheet" href="css/menu.css">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <script src="js/common.js" defer></script>
+  <script src="js/menu.js" defer></script>
 </head>
 
 <body>
+
   <header>
-      <div class="logo">
-        <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon.png" class="logo-icon" alt=""></a>
-      </div>
 
-      <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+    <div class="logo">
+      <a href="index.html" class="logo-name">
+        Coffee
+        <img src="images/logo-icon-light.png"
+          data-dark-src="images/logo-icon-dark.png"
+          class="logo-icon" alt="">
+      </a>
+    </div>
 
-      <label for="burger-toggle" class="burger-btn" aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
+    <button type="button" class="burger-btn"
+      aria-expanded="false" aria-label="Open menu">☰</button>
 
-      <nav class="nav-menu">
-        <ul>
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="menu.html" class="nav-link active">Menu</a></li>
-          <li><a href="discounts.html" class="nav-link">Discounts</a></li>
-          <li><a href="delivery.html" class="nav-link">Delivery</a></li>
-          <li><a href="history.html" class="nav-link">About us</a></li>
-        </ul>
-      </nav>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link active">Menu</a></li>
+        <li><a href="discounts.html" class="nav-link">Discounts</a></li>
+        <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+        <li><a href="history.html" class="nav-link">About us</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" id="theme-toggle"
+      class="theme-toggle-btn"
+      aria-label="Toggle theme" title="Toggle theme">
+
+      <img id="theme-toggle-icon"
+        src="images/dark-logo.png"
+        data-dark-icon="images/light-logo.png"
+        alt="Theme switcher">
+
+    </button>
+
+    <!-- Shopping cart -->
+    <div class="cart-container">
+
+      <a href="delivery.html" class="cart-counter">
+        Cart: 0
+      </a>
+
+      <button type="button" class="reset-cart-btn">
+        Reset
+      </button>
+
+    </div>
+
   </header>
+
+
   <main>
+
+    <!-- Hero section -->
     <section class="hero">
+
       <div class="hero-content">
 
         <span class="hero-label">WE HAVE OPENED</span>
@@ -60,17 +98,12 @@
 
           <div class="feature">
             <span class="feature-icon">🚗</span>
-
             <a href="delivery.html" class="nav-link">Delivery</a>
-
-
           </div>
 
           <div class="feature">
             <span class="feature-icon">💵</span>
-
-            <a href="promotions.html" class="nav-link">Discounts</a>
-
+            <a href="discounts.html" class="nav-link">Discounts</a>
           </div>
 
           <div class="feature">
@@ -79,20 +112,27 @@
           </div>
 
         </div>
+
       </div>
 
       <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"
+
+        <img
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"
           alt="Inside of our coffee shop">
 
-
-
       </div>
+
     </section>
 
+
+    <!-- Coffee menu -->
     <section id="coffeeid" class="coffee-menu">
 
-      <div class="coffee-card">
+
+      <!-- Americano -->
+      <div class="coffee-card" data-index="0">
+
         <div class="card-heading">
           <h2>Americano</h2>
           <span class="coffee-icon">☕</span>
@@ -104,11 +144,16 @@
         </p>
 
         <div class="price">2500 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
       </div>
 
 
-      <div class="coffee-card matcha-card">
-        
+      <!-- Matcha -->
+      <div class="coffee-card matcha-card" data-index="1">
 
         <div class="card-heading">
           <h2>Matcha</h2>
@@ -124,10 +169,17 @@
           <span class="old-price">2500 tg</span>
           <span class="new-price">900 tg</span>
         </div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
       </div>
 
 
-      <div class="coffee-card">
+      <!-- Espresso -->
+      <div class="coffee-card" data-index="2">
+
         <div class="card-heading">
           <h2>Espresso</h2>
           <span class="coffee-icon">☕</span>
@@ -139,10 +191,17 @@
         </p>
 
         <div class="price">2000 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
       </div>
 
 
-      <div class="coffee-card">
+      <!-- Bubble Tea -->
+      <div class="coffee-card" data-index="3">
+
         <div class="card-heading">
           <h2>Bubble Tea</h2>
           <span class="coffee-icon">🧋</span>
@@ -154,10 +213,17 @@
         </p>
 
         <div class="price">3000 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
       </div>
 
 
-      <div class="coffee-card">
+      <!-- Glace -->
+      <div class="coffee-card" data-index="4">
+
         <div class="card-heading">
           <h2>Glace</h2>
           <span class="coffee-icon">❄️</span>
@@ -169,10 +235,17 @@
         </p>
 
         <div class="price">2500 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
       </div>
 
 
-      <div class="coffee-card">
+      <!-- Cappuccino -->
+      <div class="coffee-card" data-index="5">
+
         <div class="card-heading">
           <h2>Cappuccino</h2>
           <span class="coffee-icon">☕</span>
@@ -184,35 +257,180 @@
         </p>
 
         <div class="price">2800 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+
+      <!-- Lavender raf -->
+      <div class="coffee-card" data-index="6">
+
+        <div class="card-heading">
+          <h2>Lavender raf</h2>
+          <span class="coffee-icon">☕</span>
+        </div>
+
+        <p class="description">
+          Cream, vanilla and lavender.
+          A smooth coffee with a delicate floral flavor.
+        </p>
+
+        <div class="price">2500 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+
+      <!-- Iced latte -->
+      <div class="coffee-card" data-index="7">
+
+        <div class="card-heading">
+          <h2>Iced latte</h2>
+          <span class="coffee-icon">🧊</span>
+        </div>
+
+        <p class="description">
+          Double espresso, cold milk and ice.
+          A refreshing drink for warm days.
+        </p>
+
+        <div class="price">1500 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+
+      <!-- Pumpkin latte -->
+      <div class="coffee-card" data-index="8">
+
+        <div class="card-heading">
+          <h2>Pumpkin latte</h2>
+          <span class="coffee-icon">🎃</span>
+        </div>
+
+        <p class="description">
+          Spiced pumpkin, cinnamon and nutmeg.
+          A warm and cozy seasonal drink.
+        </p>
+
+        <div class="price-container">
+          <span class="old-price">2200 tg</span>
+          <span class="new-price">1800 tg</span>
+        </div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
+      </div>
+
+
+      <!-- Butter croissant -->
+      <div class="coffee-card" data-index="9">
+
+        <div class="card-heading">
+          <h2>Butter croissant</h2>
+          <span class="coffee-icon">🥐</span>
+        </div>
+
+        <p class="description">
+          Baked every morning with real butter.
+          A fresh and crispy pastry.
+        </p>
+
+        <div class="price">900 tg</div>
+
+        <button type="button" class="add-cart-btn">
+          Add to Cart
+        </button>
+
       </div>
 
     </section>
+
   </main>
+
+  <div class="drink-modal">
+
+    <div class="modal-content">
+
+      <button type="button" class="modal-close">
+        &times;
+      </button>
+
+      <h2 class="modal-title"></h2>
+
+      <p class="modal-description"></p>
+
+      <div class="modal-details">
+
+        <p>
+          <strong>Calories:</strong>
+          <span class="modal-calories"></span>
+        </p>
+
+        <p>
+          <strong>Caffeine:</strong>
+          <span class="modal-caffeine"></span>
+        </p>
+
+        <p>
+          <strong>Size:</strong>
+          <span class="modal-size"></span>
+        </p>
+
+        <p>
+          <strong>Ingredients:</strong>
+          <span class="modal-ingredients"></span>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
   <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-col">
-                <a href="index.html" class="footer-home">Coffee shop</a>
-                <p>A cozy shop in Almaty</p>
-            </div>
 
-            <nav class="footer-col">
-                <h4>Pages</h4>
-                <a href="index.html">Home</a>
-                <a href="menu.html">Menu</a>
-                <a href="discounts.html">Discounts</a>
-                <a href="delivery.html">Delivery</a>
-                <a href="history.html">About us</a>
-            </nav>
+    <div class="footer-inner">
 
-            <div class="footer-col">
-                <h4>Contacts</h4>
-                <address>55 Oraza Zhandosova Street, Almaty, Kazakhstan</address>
-                <a href="tel:+77270000000">+7 727 000 00 00</a>
-                <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
-            </div>
-        </div>
+      <div class="footer-col">
+        <a href="index.html" class="footer-home">Coffee shop</a>
+        <p>A cozy shop in Almaty</p>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="discounts.html">Discounts</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="history.html">About us</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <address>
+          55 Oraza Zhandosova Street, Almaty, Kazakhstan
+        </address>
+        <a href="tel:+77270000000">+7 727 000 00 00</a>
+        <a href="mailto:hello@coffee.kz">hello@coffee.kz</a>
+      </div>
+
+    </div>
+
   </footer>
-
+<button type="button" class="scroll-top-btn" title="Go to top">
+    ↑
+</button>
 </body>
-
 </html>
