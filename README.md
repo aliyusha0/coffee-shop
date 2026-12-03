@@ -28,6 +28,10 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Extra Countdown timer to the end of the offers, updates every second (js/discount.js)
 - Extra Price calculator: price × quantity − discount, updates live on input (js/discount.js)
 
+### Menu page (menu.html) - Bairakimova Galiya
+- Shopping cart: add drinks to cart, update item counter, save cart data in localStorage, and reset cart (js/menu.js).
+- Drink cards modal: display additional drink information when clicking a card; close modal using the × button, outside click, or Escape key (js/menu.js).
+- Scroll-to-top button: appears after scrolling down more than 100px and scrolls back to the top (js/menu.js).
 
 ## Notes
 - The burger menu, dark theme, common.js, styles.css and the logos are team work.
