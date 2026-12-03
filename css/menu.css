@@ -30,86 +30,6 @@ body {
   line-height: 1.6;
 }
 
-/* ---------- Header & navigation ---------- */
-
-header {
-  position: static;
-  z-index: 10; /* added from styles.css */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 100px;
-  background: var(--green-soft);
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo-name {
-  color: var(--ink);
-  font-family: "Playwrite IE", cursive;
-  font-size: 30px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.logo-icon {
-  width: 30px;
-  height: auto;
-}
-
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 22px;
-  list-style: none;
-}
-
-.nav-link {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.nav-link:hover {
-  color: var(--orange-dark);
-}
-
-.burger-checkbox {
-  display: none;
-}
-
-.burger-btn {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 22px;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  z-index: 100;
-}
-
-.burger-btn span {
-  display: block;
-  width: 100%;
-  height: 3px;
-  background: var(--ink);
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* ---------- Page layout ---------- */
-
 main {
   width: min(100% - 48px, var(--content-width));
   margin: 0 auto;
@@ -144,8 +64,6 @@ h3 {
 section {
   margin-bottom: 48px;
 }
-
-/* ---------- Hero ---------- */
 
 .hero {
   display: flex;
@@ -275,8 +193,6 @@ section {
   object-position: center;
 }
 
-/* ---------- Menu cards ---------- */
-
 .coffee-menu {
   display: flex;
   flex-wrap: wrap;
@@ -366,8 +282,6 @@ section {
   font-size: 26px;
 }
 
-/* ---------- Footer ---------- */
-
 .footer {
   background: #263934;
   color: #f8f0e3;
@@ -413,8 +327,6 @@ address {
   opacity: 0.85;
 }
 
-/* ---------- Responsive ---------- */
-
 @media (max-width: 1000px) {
   header {
     padding: 16px 24px;
@@ -454,34 +366,11 @@ address {
 }
 
 @media (max-width: 768px) {
-  header {
-    position: sticky;
-    top: 0;
+  .nav-menu.is-open {
+    display: block;
   }
 
-  .burger-btn {
-    display: flex;
-    margin-left: auto;
-  }
-
-  /* was .nav-main in menu.css, renamed to match the HTML (.nav-menu) */
-  .nav-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: #f8f0e3;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-    display: none;
-  }
-
-  .nav-menu ul {
-    flex-direction: column;
-    gap: 0;
-    padding: 0 20px;
-  }
-
-  .nav-link {
+  .nav-menu .nav-link {
     display: block;
     padding: 15px 0;
   }
@@ -490,23 +379,6 @@ address {
   .nav-link.active {
     border-bottom: none;
     color: #ef852f;
-  }
-
-  .burger-checkbox:checked ~ .nav-menu {
-    display: block;
-  }
-
-  /* burger -> X animation, added from styles.css */
-  #burger-toggle:checked ~ .burger-btn span:nth-child(1) {
-    transform: translateY(9.5px) rotate(45deg);
-  }
-
-  #burger-toggle:checked ~ .burger-btn span:nth-child(2) {
-    opacity: 0;
-  }
-
-  #burger-toggle:checked ~ .burger-btn span:nth-child(3) {
-    transform: translateY(-9.5px) rotate(-45deg);
   }
 
   main {
@@ -546,7 +418,6 @@ address {
     border-radius: 0 0 18px 18px;
   }
 
-  /* added from styles.css */
   .footer-inner {
     grid-template-columns: 1fr;
   }
@@ -570,4 +441,24 @@ address {
   .card-heading h2 {
     font-size: 27px;
   }
+}
+
+body.dark-theme {
+  --green: #8ab09c;
+  --green-soft: #2d4a3a;
+  --green-pale: #26332d;
+  --ink: #f1e8da;
+  --muted: #aab5ab;
+  --paper: #1a1f1c;
+  --line: #36423b;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .footer {
+  background: #121715;
+}
+
+body.dark-theme .theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
