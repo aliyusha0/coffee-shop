@@ -423,8 +423,16 @@ main {
   .thanks h2 {
     font-size: 32px;
   }
+  .intro-text {
+    flex:1;
+    text-align: center;
+  }
+
+  .intro-subtitle {
+    margin: 0 auto;
 }
 
 .logo-icon {
  transform: translateY(-4px);
+}
 }
