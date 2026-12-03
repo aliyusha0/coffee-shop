@@ -208,6 +208,7 @@ modal.addEventListener("click", function(event) {
     modal.classList.remove("active");
 
   }
+
 });
 
 document.addEventListener("keydown", function(event) {
@@ -217,4 +218,26 @@ document.addEventListener("keydown", function(event) {
     modal.classList.remove("active");
 
   }
+
+});
+
+const scrollButton = document.querySelector(".scroll-top-btn");
+
+window.onscroll = function () {
+
+    if (document.documentElement.scrollTop > 100) {
+        scrollButton.style.display = "block";
+    } else {
+        scrollButton.style.display = "none";
+    }
+
+};
+
+scrollButton.addEventListener("click", function () {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 });
