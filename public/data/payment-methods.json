@@ -1,0 +1,19 @@
+{
+  "paymentMethods": [
+    {
+      "number": "01",
+      "title": "Bank Card",
+      "description": "Pay for your order online using a Visa or Mastercard bank card."
+    },
+    {
+      "number": "02",
+      "title": "QR Code",
+      "description": "Quick payment via QR code using your bank's mobile app upon receipt or online."
+    },
+    {
+      "number": "03",
+      "title": "Cash",
+      "description": "Pay cash to the courier upon receiving your order. Please prepare the exact amount."
+    }
+  ]
+}
