@@ -14,11 +14,11 @@ function initContactForm() {
     if (!form) return;
 
     const nameInput = document.getElementById("name");
-    const telInput = document.getElementById("tel");
+    const phoneInput = document.getElementById("phone");
     const emailInput = document.getElementById("email");
     const messageInput = document.getElementById("message");
 
-    if (!nameInput || !telInput || !emailInput || !messageInput) return;
+    if (!nameInput || !phoneInput || !emailInput || !messageInput) return;
 
     // Create an error message element for each input
     function createErrorEl(input) {
@@ -29,7 +29,7 @@ function initContactForm() {
     }
 
     const nameError = createErrorEl(nameInput);
-    const telError = createErrorEl(telInput);
+    const phoneError = createErrorEl(phoneInput);
     const emailError = createErrorEl(emailInput);
     const messageError = createErrorEl(messageInput);
 
@@ -59,8 +59,8 @@ function initContactForm() {
         statusMessage.classList.remove("success");
 
         const nameValue = nameInput.value.trim();
-        const telValue = telInput.value.trim();
-        const digitsOnly = telValue.replace(/\D/g, "");
+        const phoneValue = phoneInput.value.trim();
+        const digitsOnly = phoneValue.replace(/\D/g, "");
         const emailValue = emailInput.value.trim();
         const messageValue = messageInput.value.trim();
 
@@ -75,14 +75,14 @@ function initContactForm() {
         }
 
         // Validate phone
-        if (telValue === "") {
-            setError(telInput, telError, "Please enter your phone number.");
+        if (phoneValue === "") {
+            setError(phoneInput, phoneError, "Please enter your phone number.");
             isValid = false;
         } else if (digitsOnly.length !== 11) {
-            setError(telInput, telError, "Please enter a valid phone number.");
+            setError(phoneInput, phoneError, "Please enter a valid phone number.");
             isValid = false;
         } else {
-            setError(telInput, telError, "");
+            setError(phoneInput, phoneError, "");
         }
 
         // Validate email
@@ -122,6 +122,8 @@ function initContactForm() {
         }
     });
 }
+
+
 
 /* Message character counter */
 

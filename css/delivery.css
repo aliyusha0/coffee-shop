@@ -263,6 +263,11 @@ section h2 {
     background-color: var(--orange-dark);
 }
 
+.contact-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 /* Form errors and character counter */
 
 .counter-row {
@@ -324,6 +329,14 @@ section h2 {
 }
 
 /* Successful form submission */
+.form-status {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 600;
+}
 
 .form-status.success {
     margin-top: 14px;
@@ -332,6 +345,12 @@ section h2 {
     background-color: var(--white);
     border-radius: 7px;
     font-weight: 600;
+}
+
+.form-status.error {
+    color: #c0392b;
+    background-color: var(--white);
+    border: 1px solid #c0392b;
 }
 
 /* Map and location details */
@@ -408,16 +427,35 @@ body.dark-theme .contact-form textarea {
     border-color: #463930;
 }
 
+body.dark-theme .contact-form input.input-error,
+body.dark-theme .contact-form textarea.input-error {
+    border-color: #ff7b6b;
+}
+
 body.dark-theme .contact-form input::placeholder,
 body.dark-theme .contact-form textarea::placeholder {
     color: #8f806e;
 }
 
 /* Errors in dark theme */
+body.dark-theme .form-status.success {
+    color: var(--ink);
+    background-color: #191512;
+    border-color: var(--green);
+}
 
-body.dark-theme .field-error {
+body.dark-theme .field-error,
+body.dark-theme .counter-row .field-error {
     color: #ff7b6b;
 }
+
+body.dark-theme .form-status.error {
+    color: #ff7b6b;
+    background-color: #191512;
+    border-color: #ff7b6b;
+}
+
+
 
 /* Location labels in dark theme */
 
