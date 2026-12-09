@@ -36,3 +36,10 @@ Website: https://aliyusha0.github.io/coffee-shop/
 ## Notes
 - The burger menu, dark theme, common.js, styles.css and the logos are team work.
 
+## Project Structure
+* `public/` - frontend pages, styles, scripts, images, and JSON data
+* `routes/` - backend API routes (for example, `routes/delivery.js`)
+* `sql/` - SQL scripts to create tables and add initial data
+* `server.js` - main server file
+* `.env.example` - sample environment variables
+* `.env` - local settings and secrets (ignored by Git)
