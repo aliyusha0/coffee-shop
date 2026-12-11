@@ -4,14 +4,8 @@ Website: https://aliyusha0.github.io/coffee-shop/
 
 ## Midterm 2 features
 
-| Feature | Owner | Page | Files |
-|---|---|---|---|
-| R1 · Burger menu | Team | all pages | js/common.js |
-| R2 · Dark / light theme | Team | all pages | js/common.js, css/styles.css |
-
 ### All pages - Team 
-- The burger menu, dark theme, `common.js`, `styles.css`, and the logos are team work.
-- Other team members can add their post-midterm fixes in this section as needed.
+- The burger menu, dark theme, `common.js`, `styles.css`, are team work.
 
 ### Home page (index.html) - Akimbayeva Aliya
 - R3 Drink cards from JSON + filter + search ( js/index.js, data/items.json )
@@ -39,19 +33,19 @@ Website: https://aliyusha0.github.io/coffee-shop/
 
 ## Post-Midterm Updates & Fixes
 
-### Delivery Page (delivery.html) - Yelizaveta Kolkova
-- **Backend & SQL:** Added Express server (`server.js`), delivery route (`routes/delivery.js`), and SQL scripts (`sql/`) to validate inquiries and save them to PostgreSQL.
-- **Form & JS:** Updated `public/delivery.js` to submit JSON via `fetch()`, handle errors and statuses, block duplicate clicks during requests, and keep error/counter placement clean.
-- **Styles & layout:** Refined delivery page styles and form feedback states.
-- **Structure & Git:** Moved frontend files to `public/`, split routes into `routes/`, added `.env.example`, and kept `.env` and `node_modules/` ignored.
-
-## Project Structure
+### Project Structure
 * `public/` - frontend pages, styles, scripts, images, and JSON data
 * `routes/` - backend API routes (for example, `routes/delivery.js`)
 * `sql/` - SQL scripts to create tables and add initial data
 * `server.js` - main server file
 * `.env.example` - sample environment variables
 * `.env` - local settings and secrets (ignored by Git)
+
+### Delivery Page (delivery.html) - Yelizaveta Kolkova
+- **Backend & SQL:** Added Express server (`server.js`), delivery route (`routes/delivery.js`), and SQL scripts (`sql/`) to validate inquiries and save them to PostgreSQL.
+- **Form & JS:** Updated `public/delivery.js` to submit JSON via `fetch()`, handle errors and statuses, block duplicate clicks during requests, and keep error/counter placement clean.
+- **Styles & layout:** Refined delivery page styles and form feedback states.
+- **Structure & Git:** Moved frontend files to `public/`, split routes into `routes/`, added `.env.example`, and kept `.env` and `node_modules/` ignored.
 
 ## How to Run Locally
 1. Clone the repo and open the project folder.
