@@ -48,6 +48,14 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - **Styles & layout:** Refined delivery page styles and form feedback states.
 - **Structure & Git:** Moved frontend files to `public/`, split routes into `routes/`, added `.env.example`, and kept `.env` and `node_modules/` ignored.
 
+
+### Discount page (`discounts.html`) - Absaliamova Kamilla
+- Countdown timer: Counts down to the end of the offers in days, hours, minutes and seconds, updates every second with setInterval and shows a message when the offers end (`public/js/discount.js`).
+- Price calculator: Calculates price × quantity − discount, updates live on the input event, checks the quantity (1–20) and shows an error message next to the result (`public/js/discount.js`).
+- Data from the database: Loads drinks and prices with fetch(«/api/items») and async/await, shows a loading message and an error message, and checks response.ok (`public/js/discount.js`, route `GET /api/items`).
+- Styles & layout: Added styles for the countdown banner and the calculator with a phone layout, and removed old rules that overrode the shared header styles (`public/css/discount.css`).
+
+
 ## How to Run Locally
 1. Clone the repo and open the project folder.
 2. Run `npm install` to install all packages from `package.json`.
