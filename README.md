@@ -22,9 +22,10 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Implemented interactive gallery functionality using JavaScript
 - Implemented modal windows for the Principles section, displaying detailed descriptions when users click on an image
 
-### Discount page (`discounts.html`) -Absaliamova Kamilla
-- Extra Countdown timer to the end of the offers, updates every second (`js/discount.js`)
+### Discount page (`discounts.html`) - Absaliamova Kamilla
+- Extra Countdown timer to the end of the offers, updates every second (`js/discount.js`).
 - Extra Price calculator: price × quantity − discount, updates live on input (`js/discount.js`).
+- Extra Drinks and prices loaded from the database via fetch() (GET /api/items), with a loading message and an error message (`js/discount.js`).
 
 ### Menu page (`menu.html`) - Bairakimova Galiya
 - Shopping cart: add drinks to cart, update item counter, save cart data in localStorage, and reset cart (`js/menu.js`).
