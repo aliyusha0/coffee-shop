@@ -1,4 +1,6 @@
-//timer
+// Countdown timer
+// Counts down to the end of the offers (days, hours, minutes, seconds)
+// and updates the page every second.
 const OFFER_END = new Date("2026-12-31T23:59:59");
 
 const daysEl = document.querySelector("#countdown-days");
@@ -39,7 +41,7 @@ function updateCountdown() {
 updateCountdown();
 countdownTimer = setInterval(updateCountdown, 1000);
 
-// calc
+// Price calculator
 const itemSelect = document.querySelector("#calc-item");
 const quantityInput = document.querySelector("#calc-quantity");
 const discountSelect = document.querySelector("#calc-discount");
@@ -47,6 +49,7 @@ const subtotalEl = document.querySelector("#calc-subtotal");
 const savedEl = document.querySelector("#calc-saved");
 const totalEl = document.querySelector("#calc-total");
 const errorEl = document.querySelector("#calc-error");
+const statusEl = document.querySelector("#calc-status");
 
 function formatPrice(value) {
   return `${Math.round(value).toLocaleString("ru-RU")} ₸`;
@@ -81,9 +84,47 @@ function calculateTotal() {
   totalEl.textContent = formatPrice(subtotal - saved);
 }
 
+// Fills the drink list with the items received from the server.
+function renderItemOptions(items) {
+  itemSelect.replaceChildren();
+
+  for (const item of items) {
+    const option = document.createElement("option");
+    option.value = item.price;
+    option.textContent = `${item.name} — ${formatPrice(item.price)}`;
+    itemSelect.append(option);
+  }
+}
+
+// Loads drinks and prices from the database: GET /api/items.
+// Shows "Loading..." while waiting and an error message if the server fails.
+async function loadItems() {
+  statusEl.textContent = "Loading drinks...";
+
+  try {
+    const response = await fetch("/api/items");
+
+    if (!response.ok) {
+      throw new Error(`Server answered with status ${response.status}`);
+    }
+
+    const items = await response.json();
+
+    if (items.length === 0) {
+      statusEl.textContent = "No drinks available yet.";
+      return;
+    }
+
+    renderItemOptions(items);
+    statusEl.textContent = "";
+    calculateTotal();
+  } catch (error) {
+    statusEl.textContent = "Could not load drinks. Please try again later.";
+  }
+}
+
 itemSelect.addEventListener("input", calculateTotal);
 quantityInput.addEventListener("input", calculateTotal);
 discountSelect.addEventListener("input", calculateTotal);
 
-calculateTotal();
-
+loadItems();
