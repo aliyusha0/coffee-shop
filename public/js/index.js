@@ -1,7 +1,7 @@
 // index.js — my features on the home page (index.html)
-// Feature 1 (R3): drink cards built from data/items.json + category filter + search
+// Feature 1 (R3): drink cards from the server (GET /api/items) + category filter + search
 // Feature 2 (extra): sort the cards by price or name, both directions
-// Bonus: the data is loaded with fetch + async/await, with "Loading…" and an error message
+// The data is loaded with fetch + async/await, with "Loading…" and an error message
 
 // ----- elements on the page -----
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -12,10 +12,11 @@ const drinkCards = document.getElementById("drink-cards");
 const cardsEmpty = document.getElementById("cards-empty");
 
 // ----- data -----
-let allDrinks = [];          // all drinks from the JSON file
+let allDrinks = [];          // all drinks from the database
+let isLoaded = false;        // becomes true when the server has answered
 let currentCategory = "all"; // which category button is active
 
-// turns the category code from JSON into a nice name: "tea" → "Tea"
+// turns the category code from the database into a nice name: "tea" → "Tea"
 const categoryNames = {
   coffee: "Coffee",
   cold: "Cold",
@@ -99,6 +100,8 @@ function sortDrinks(list, sortType) {
 
 // ===== Feature 1 + 2 · filters by category and search, sorts, then shows the cards =====
 function updateCards() {
+  if (!isLoaded) return; // no data yet: keep "Loading…" or the error on the page
+
   const searchText = drinkSearch.value.trim().toLowerCase();
 
   const filtered = allDrinks.filter((drink) => {
@@ -125,20 +128,24 @@ filterButtons.forEach((button) => {
 drinkSearch.addEventListener("input", updateCards);
 sortDrink.addEventListener("change", updateCards);
 
-// ===== Bonus · loads the drinks from data/items.json =====
+// ===== loads the drinks from the server, which reads them from PostgreSQL =====
 async function loadDrinks() {
   cardsStatus.textContent = "Loading…";
+  cardsStatus.classList.remove("error");
 
   try {
-    const response = await fetch("data/items.json");
+    const response = await fetch("/api/items");
+    // fetch does not fail on 404 or 500, so the status is checked by hand
     if (!response.ok) {
       throw new Error("Server answered " + response.status);
     }
     allDrinks = await response.json();
+    isLoaded = true;
     cardsStatus.classList.add("hidden");
     updateCards();
   } catch (error) {
-    cardsStatus.textContent = "Sorry, the menu could not be loaded.";
+    cardsStatus.textContent = "Sorry, the menu could not be loaded. Please try again later.";
+    cardsStatus.classList.add("error");
   }
 }
 

@@ -314,8 +314,7 @@ address {
     font-size: 34px;
   }
 
-  .popular-cards,
-  .section4{
+  .section4-cards {
     flex-direction: column;
   }
 

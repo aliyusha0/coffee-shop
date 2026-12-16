@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The best coffee shop page">
+  <meta name="description" content="Coffee shop in Almaty: freshly roasted coffee, homemade pastries and delivery">
   <title>Coffee shop</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,14 +41,14 @@
             type="button"
             id="theme-toggle"
             class="theme-toggle-btn"
-            aria-label="Переключить тему"
-            title="Переключить тему"
+            aria-label="Switch theme"
+            title="Switch theme"
         >
         <img
             id="theme-toggle-icon"
             src="images/dark-logo.png"
             data-dark-icon="images/light-logo.png"
-            alt="Переключатель темы"
+            alt=""
         >
         </button>  
   </header>
@@ -101,7 +101,7 @@
 
       <p class="cards-status" id="cards-status" aria-live="polite">Loading…</p>
 
-      <!-- the cards are created by js/index.js from data/items.json -->
+      <!-- the cards are created by js/index.js from the server: GET /api/items -->
       <div class="popular-cards" id="drink-cards"></div>
 
       <p class="cards-empty hidden" id="cards-empty">Nothing found. Try another word or category.</p>
@@ -111,7 +111,7 @@
       <p class="hot-circle">Hot!</p>
       <div class="hot-text">
         <h2>New this season — pumpkin latte</h2>
-        <p>Spiced pumpkin, cinnamon and nutmeg. Only until the end of November.</p>
+        <p>Spiced pumpkin, cinnamon and nutmeg. Only while the season lasts.</p>
       </div>
       <div class="hot-action">
         <p class="hot-price">1 800 ₸ <s>2 200 ₸</s></p>
@@ -125,7 +125,7 @@
       <div class="section4-cards">
         <article class="aboutus-art">
           <p class="aboutus-text">About us</p>
-          <h2 class="aboutus-h2">since 2020</h2>
+          <h2 class="aboutus-h2">since 2010</h2>
           <h3>A small coffee shop with a big heart</h3>
           <p>We roast our own beans and bake pastries every morning.</p>
           <a href="history.html" class="aboutus-link">Our story</a>
