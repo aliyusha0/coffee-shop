@@ -1,15 +1,7 @@
 const express = require("express");
-const { Pool } = require("pg");
+const pool = require("../db"); 
 
 const router = express.Router();
-
-const pool = new Pool({ // PostgreSQL connection pool from .env
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-});
 
 router.post("/", async (req, res) => {
   const body = req.body || {};
@@ -18,16 +10,16 @@ router.post("/", async (req, res) => {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  if (!name || !phone || !email || !message) { // Basic required-field check
+  if (!name || !phone || !email || !message) {
     return res.status(400).json({ ok: false, error: "Please fill in all fields." });
   }
 
-  if (message.length > 300) { // Match client character limit
+  if (message.length > 300) {
     return res.status(400).json({ ok: false, error: "Message is too long." });
   }
 
   try {
-    const result = await pool.query( // Parameterized query prevents SQL injection
+    const result = await pool.query(
       `INSERT INTO delivery_inquiries (name, phone, email, message)
       VALUES ($1, $2, $3, $4)
       RETURNING id, name, phone, email, message`,
