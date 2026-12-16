@@ -41,4 +41,17 @@ router.post("/", async (req, res) => {
   }
 });
 
+// All visitor messages for the admin page, the newest first
+router.get("/", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, name, phone, email, message FROM delivery_inquiries ORDER BY id DESC"
+    );
+    return res.json(result.rows);
+  } catch (err) {
+    console.error("SQL error:", err);
+    return res.status(500).json({ ok: false, error: "Server error." });
+  }
+});
+
 module.exports = router;
