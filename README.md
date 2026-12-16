@@ -42,6 +42,13 @@ Website: https://aliyusha0.github.io/coffee-shop/
 * `.env.example` - sample environment variables
 * `.env` - local settings and secrets (ignored by Git)
 
+### Admin page (`admin.html`) - Team
+- **Messages:** Shows the questions that visitors send with the delivery form (`GET /api/delivery-inquiries`).
+- **Add a drink:** A form that adds a new card to the website (`POST /api/items`), with a success or error message.
+- **Delete:** A Delete button for each drink (`DELETE /api/items/:id`).
+- **Files:** `public/admin.html`, `public/js/admin.js`, `public/css/admin.css`.
+  
+
 ### Delivery Page (delivery.html) - Yelizaveta Kolkova
 - **Backend & SQL:** Added Express server (`server.js`), delivery route (`routes/delivery.js`), and SQL scripts (`sql/`) to validate inquiries and save them to PostgreSQL.
 - **Form & JS:** Updated `public/delivery.js` to submit JSON via `fetch()`, handle errors and statuses, block duplicate clicks during requests, and keep error/counter placement clean.
