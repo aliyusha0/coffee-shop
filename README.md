@@ -50,7 +50,7 @@ Website: https://aliyusha0.github.io/coffee-shop/
   
 
 ### Delivery Page (delivery.html) - Yelizaveta Kolkova
-- **Backend & SQL:** Added Express server (`server.js`), delivery route (`routes/delivery.js`), and SQL scripts (`sql/`) to validate inquiries and save them to PostgreSQL.
+- **Backend & SQL:** Added Express server (`server.js`), delivery route (`routes/delivery.js`), and SQL scripts (`database/`) to validate inquiries and save them to PostgreSQL.
 - **Form & JS:** Updated `public/delivery.js` to submit JSON via `fetch()`, handle errors and statuses, block duplicate clicks during requests, and keep error/counter placement clean.
 - **Styles & layout:** Refined delivery page styles and form feedback states.
 - **Structure & Git:** Moved frontend files to `public/`, split routes into `routes/`, added `.env.example`, and kept `.env` and `node_modules/` ignored.
