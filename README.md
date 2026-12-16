@@ -55,6 +55,14 @@ Website: https://aliyusha0.github.io/coffee-shop/
 - Data from the database: Loads drinks and prices with fetch(«/api/items») and async/await, shows a loading message and an error message, and checks response.ok (`public/js/discount.js`, route `GET /api/items`).
 - Styles & layout: Added styles for the countdown banner and the calculator with a phone layout, and removed old rules that overrode the shared header styles (`public/css/discount.css`).
 
+### Home page (`index.html`) - Akimbayeva Aliya
+- **Backend & SQL:** Added the `items` table and 12 drinks (`database/schema.sql`, `database/seed.sql`), the PostgreSQL connection (`db.js`), and the cards route (`routes/items.js`) with `GET`, `POST` and `DELETE` for `/api/items`.
+- **Cards & JS:** Updated `public/js/index.js` to load the cards from the database via `fetch("/api/items")` and `async/await`, with a "Loading…" message and an error message. Filter, search and sort still work.
+- **Validation & errors:** The server checks every field of a new card and answers with JSON and status 400 if something is wrong. Queries with user data use placeholders (`$1`, `$2`).
+- **Styles & layout:** Fixed the "Get to know us" cards on phones: they now go in one column (`public/css/index.css`).
+- **Structure & Git:** Connected the cards route in `server.js` and removed `public/data/items.json`, because the data is now in the database.
+
+
 
 ## How to Run Locally
 1. Clone the repo and open the project folder.
@@ -62,3 +70,4 @@ Website: https://aliyusha0.github.io/coffee-shop/
 3. Copy `.env.example` to `.env` and add your PostgreSQL credentials and port (`3000` by default).
 4. Create the database in PostgreSQL and run the SQL scripts from `sql/`.
 5. Run `node server.js` and open `http://localhost:3000`.
+
