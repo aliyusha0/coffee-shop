@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin - Coffee shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playwrite+IE:wght@400;700&display=swap"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header>
+        <div class="logo">
+        <a href="index.html" class="logo-name">Coffee<img src="images/logo-icon-light.png" data-dark-src="images/logo-icon-dark.png" class="logo-icon" alt=""></a>
+        </div>
+        <button
+            type="button"
+            class="burger-btn"
+            aria-expanded="false"
+            aria-label="Open menu"
+        >☰</button>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="discounts.html" class="nav-link">Discounts</a></li>
+                <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+                <li><a href="history.html" class="nav-link">About us</a></li>
+            </ul>
+        </nav>
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Switch theme"
+            title="Switch theme"
+        >
+        <img
+            id="theme-toggle-icon"
+            src="images/dark-logo.png"
+            data-dark-icon="images/light-logo.png"
+            alt=""
+        >
+        </button>  
+  </header>
+
+  <main class="admin">
+    <h1>Admin page</h1>
+
+    <section class="admin-block">
+      <h2>Messages from visitors</h2>
+      <p class="admin-status" id="inquiries-status" aria-live="polite">Loading…</p>
+      <ul class="admin-list" id="inquiries-list"></ul>
+    </section>
+
+    <section class="admin-block">
+      <h2>Add a drink</h2>
+      <form class="drink-form" id="drink-form">
+        <div class="form-field">
+          <label for="drink-name">Name</label>
+          <input type="text" id="drink-name" maxlength="100" required>
+        </div>
+
+        <div class="form-field">
+          <label for="drink-category">Category</label>
+          <select id="drink-category">
+            <option value="coffee">Coffee</option>
+            <option value="cold">Cold</option>
+            <option value="tea">Tea</option>
+            <option value="seasonal">Seasonal</option>
+            <option value="dessert">Dessert</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="drink-price">Price, ₸</label>
+          <input type="number" id="drink-price" min="1" step="1" required>
+        </div>
+
+        <div class="form-field">
+          <label for="drink-old-price">Old price, ₸ (only for a discount)</label>
+          <input type="number" id="drink-old-price" min="1" step="1">
+        </div>
+
+        <div class="form-field form-field-wide">
+          <label for="drink-description">Description</label>
+          <textarea id="drink-description" rows="3" maxlength="300" required></textarea>
+        </div>
+
+        <button type="submit" class="admin-btn">Add drink</button>
+        <p class="admin-status hidden" id="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="admin-block">
+      <h2>Drinks on the website</h2>
+      <p class="admin-status" id="drinks-status" aria-live="polite">Loading…</p>
+      <ul class="admin-list" id="drinks-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

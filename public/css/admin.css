@@ -1,0 +1,186 @@
+/* admin.css: styles of the admin page (admin.html) */
+.admin {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.admin h1,
+.admin h2,
+.admin h3,
+.admin p {
+  margin: 0;
+}
+
+.admin h1 {
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.admin-block {
+  padding: 28px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.admin-block h2 {
+  margin-bottom: 16px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.hidden {
+  display: none;
+}
+
+/* messages: loading, success, error */
+.admin-status {
+  color: var(--muted);
+}
+
+.admin-status.success,
+.admin-status.error {
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+}
+
+.admin-status.success {
+  color: #305d3b;
+  background: #e2eae0;
+}
+
+.admin-status.error {
+  color: #a33b12;
+  background: #fde8dc;
+}
+
+/* lists of messages and drinks */
+.admin-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.admin-info {
+  min-width: 0;
+  overflow-wrap: anywhere; /* a very long word does not break the page */
+}
+
+.admin-info h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.admin-details {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* form */
+.drink-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.form-field-wide,
+.drink-form .admin-status {
+  grid-column: 1 / -1;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #bfc8bb;
+  border-radius: var(--radius-small);
+}
+
+.admin-btn,
+.delete-btn {
+  min-height: 44px;
+  padding: 8px 20px;
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.admin-btn {
+  justify-self: start;
+  color: #fff;
+  background: #c2500f;
+  border: 0;
+}
+
+.admin-btn:hover {
+  background: #a33b12;
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  color: #a33b12;
+  background: none;
+  border: 1px solid currentColor;
+}
+
+.delete-btn:hover {
+  color: #fff;
+  background: #a33b12;
+}
+
+.admin button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.admin :focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+body.dark-theme .delete-btn {
+  color: #ffb894;
+}
+
+body.dark-theme .form-field input,
+body.dark-theme .form-field select,
+body.dark-theme .form-field textarea {
+  border-color: #463930;
+}
+
+@media (max-width: 560px) {
+  .drink-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-block {
+    padding: 20px 16px;
+  }
+}
