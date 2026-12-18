@@ -13,3 +13,12 @@ INSERT INTO items (name, category, price, old_price, image, description) VALUES
   ('Butter croissant', 'dessert',   900, NULL, 'images/croissant.svg',  'Baked every morning with real butter'),
   ('Flat white',       'coffee',   2600, NULL, 'images/cappuccino.svg', 'Double espresso with a thin layer of velvety milk'),
   ('Cinnamon latte',   'seasonal', 2300, NULL, 'images/pumpkin.svg',    'Espresso, warm milk and a pinch of cinnamon');
+
+-- Seed sample delivery inquiries for testing the Contact Us form
+
+INSERT INTO delivery_inquiries (name, phone, email, message) VALUES
+  ('Timur Nurlanov', '+7 702 554-12-90', 'timur.nurlanov@example.com', 'I would like to check the delivery status of order #1042. Has it been handed to the courier yet?'),
+  ('Maxim Petrov', '+7 705 643-22-91', 'maxim.petrov@example.org', 'Good afternoon! Will the courier have change for 10,000 tenge if I pay in cash?'),
+  ('Elena Sokolova', '+7 702 918-33-05', 'elena.sokolova@example.com', 'Thank you for the previous delivery! Everything arrived hot in 20 minutes, I want to reorder.'),
+  ('Sanzhar Muratov', '+7 701 774-19-82', 'sanzhar.muratov@example.kz', 'Hello! Can I pay for my order via QR transfer upon delivery?'),
+  ('Igor Volkov', '+7 705 119-40-73', 'igor.volkov@example.org', 'Good afternoon! Do you deliver sugar-free desserts along with coffee?');

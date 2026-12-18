@@ -1,15 +1,17 @@
 const express = require("express");
-const pool = require("../db"); 
+const pool = require("../db"); // PostgreSQL connection pool for coffee_shop_db
 
 const router = express.Router();
 
 router.post("/", async (req, res) => {
   const body = req.body || {};
+  // Safely extract and trim fields
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
+  // Reject incomplete submissions before touching the database
   if (!name || !phone || !email || !message) {
     return res.status(400).json({ ok: false, error: "Please fill in all fields." });
   }
@@ -19,6 +21,7 @@ router.post("/", async (req, res) => {
   }
 
   try {
+    // Parameterized insert prevents SQL injection
     const result = await pool.query(
       `INSERT INTO delivery_inquiries (name, phone, email, message)
       VALUES ($1, $2, $3, $4)
