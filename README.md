@@ -1,6 +1,5 @@
 # Coffee shop — team project
 
-Repository: https://aliyusha0.github.io/coffee-shop/
 Website: https://aliyusha0.github.io/coffee-shop/public/
 
 ## Midterm 2 features
