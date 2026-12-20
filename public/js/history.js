@@ -10,7 +10,9 @@ let currentIndex = 0;
 // Load images from JSON
 async function loadGallery() {
     try {
-        const response = await fetch("data/gallery");
+        image.alt = "Loading gallery...";
+
+        const response = await fetch("/api/gallery");
 
         if (!response.ok) {
             throw new Error("Failed to load gallery");
@@ -18,11 +20,18 @@ async function loadGallery() {
 
         const data = await response.json();
 
+        if (!Array.isArray(data.images) || data.images.length === 0) {
+            throw new Error("Gallery is empty");
+        }
+
         images = data.images;
+        currentIndex = 0;
+
         image.src = images[currentIndex];
+        image.alt = "Coffee shop gallery";
 
     } catch (error) {
-        console.log(error);
+        console.error(error);
         image.alt = "Gallery could not be loaded";
     }
 }
