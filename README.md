@@ -47,7 +47,8 @@
 - **Messages:** Shows the questions that visitors send with the delivery form (`GET /api/delivery-inquiries`).
 - **Add a drink:** A form that adds a new card to the website (`POST /api/items`), with a success or error message.
 - **Delete:** A Delete button for each drink (`DELETE /api/items/:id`).
-- **Files:** `public/admin.html`, `public/js/admin.js`, `public/css/admin.css`.
+- **Validation:** Before saving a drink, the server checks every field with `checkDrink` and answers with JSON and status 400 if something is wrong. Queries use placeholders (`$1`, `$2`) against SQL injection.
+- **Files:** `public/admin.html`, `public/js/admin.js`, `public/css/admin.css`, routes in `routes/admin.js`.
   
 
 ### Delivery Page (delivery.html) - Yelizaveta Kolkova
@@ -64,12 +65,10 @@
 - Styles & layout: Added styles for the countdown banner and the calculator with a phone layout, and removed old rules that overrode the shared header styles (`public/css/discount.css`).
 
 ### Home page (`index.html`) - Akimbayeva Aliya
-- **Backend & SQL:** Added the `items` table and 12 drinks (`database/schema.sql`, `database/seed.sql`), the PostgreSQL connection (`db.js`), and the cards route (`routes/items.js`) with `GET`, `POST` and `DELETE` for `/api/items`.
+- **Backend & SQL:** Added the `items` table and 12 drinks (`database/schema.sql`, `database/seed.sql`), the PostgreSQL connection (`db.js`), and the route `GET /api/items` (`routes/items.js`).
 - **Cards & JS:** Updated `public/js/index.js` to load the cards from the database via `fetch("/api/items")` and `async/await`, with a "Loading…" message and an error message. Filter, search and sort still work.
-- **Validation & errors:** The server checks every field of a new card and answers with JSON and status 400 if something is wrong. Queries with user data use placeholders (`$1`, `$2`).
 - **Styles & layout:** Fixed the "Get to know us" cards on phones: they now go in one column (`public/css/index.css`).
 - **Structure & Git:** Connected the cards route in `server.js` and removed `public/data/items.json`, because the data is now in the database.
-
 
 
 ## How to Run Locally
