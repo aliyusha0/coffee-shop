@@ -29,6 +29,7 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 - `public/` — frontend pages, styles, scripts, images, and JSON data
 - `routes/` — backend API routes (`items.js`, `admin.js`, `delivery.js`)
 - `database/` — SQL scripts (`schema.sql`, `seed.sql`)
+- `docs/` - presentation (`presentation.pdf`)
 - `server.js` — Express server entry point and static file serving
 - `db.js` — PostgreSQL connection pool using environment variables
 - `.env.example` — sample environment variables
