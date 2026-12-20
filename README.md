@@ -10,7 +10,7 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 - **All pages (Team):** Shared burger menu, dark theme, `public/js/common.js`, `public/css/styles.css`.
 - **Home page (`public/index.html`) — Akimbayeva Aliya:** Drink cards loaded from the database (`GET /api/items`), filter, search, sorting, and mobile card layout fixes (`public/js/index.js`, `public/css/index.css`).
 - **Delivery page (`public/delivery.html`) — Yelizaveta Kolkova:** Interactive FAQ accordion, payment methods via `fetch()`, contact form with validation and 300-character counter, PostgreSQL delivery inquiries integration (`public/js/delivery.js`, `public/css/delivery.css`, `routes/delivery.js`, `database/`).
-- **About us page (`public/history.html`) — Kudaibergen Dariya:** Dynamic image gallery via `fetch()`, interactive gallery controls, and modal windows for Principles.
+- **About us page (`public/history.html`) — Kudaibergen Dariya:**Dynamic image gallery loaded from the Express API (GET /api/gallery) using fetch(), interactive gallery controls, and modal windows for Principles (public/js/history.js, routes/gallery.js).
 - **Discounts page (`public/discounts.html`) — Absaliamova Kamilla:** Countdown timer, live price calculator, drinks loaded from `/api/items` with loading/error states, and mobile/header CSS fixes (`public/js/discount.js`, `public/css/discount.css`).
 - **Menu page (`public/menu.html`) — Bairakimova Galiya:** Shopping cart, drink modal window, and scroll-to-top button (`public/js/menu.js`). Drink cards loaded from the database (GET /api/items) with "Loading..." and error messages, search by drink name, category filter, drink details modal, "Add to Cart" buttons.
 - **Admin page (`public/admin.html`) — Team:** Visitor messages list (`GET /api/delivery-inquiries`), add-drink form (`POST /api/items`), and delete button (`DELETE /api/items/:id`) in `public/js/admin.js`, `public/css/admin.css`, `routes/admin.js`.
@@ -27,7 +27,7 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 ## Project Structure
 
 - `public/` — frontend pages, styles, scripts, images, and JSON data
-- `routes/` — backend API routes (`items.js`, `admin.js`, `delivery.js`)
+- `routes/` — backend API routes (`items.js`, `admin.js`, `delivery.js`,`gallery.js`)
 - `database/` — SQL scripts (`schema.sql`, `seed.sql`)
 - `docs/` - presentation (`presentation.pdf`)
 - `server.js` — Express server entry point and static file serving
@@ -58,7 +58,7 @@ All routes return JSON (except `204 No Content` on successful deletion) and use 
 | `DELETE` | `/api/items/:id` | Deletes a card by its `id` (`admin.html`) | `204`, `404`, `500` |
 | `POST` | `/api/delivery-inquiries` | Validates and saves a visitor message from the delivery contact form | `201`, `400`, `500` |
 | `GET` | `/api/delivery-inquiries` | Returns all visitor messages ordered by `id DESC` (`admin.html`) | `200`, `500` |
-
+| `GET` | `/api/gallery` | Returns the list of image paths for the About us page gallery | `200` |
 ## Database Schema
 
 ### Table: `items`
