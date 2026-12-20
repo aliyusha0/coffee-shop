@@ -55,7 +55,7 @@ function initContactForm() {
         event.preventDefault();
 
         statusMessage.textContent = "";
-        statusMessage.classList.remove("success");
+        statusMessage.classList.remove("success", "error");
 
         const nameValue = nameInput.value.trim();
         const phoneValue = phoneInput.value.trim();
@@ -134,6 +134,7 @@ function initContactForm() {
             if (!response.ok || !data || !data.ok) {
                 statusMessage.textContent =
                     (data && data.error) || "Could not send your message.";
+                statusMessage.classList.add("error");
                 return;
             }
 
@@ -146,6 +147,7 @@ function initContactForm() {
         } catch (error) {
             console.error("Submit error:", error);
             statusMessage.textContent = "Network error. Please try again later.";
+            statusMessage.classList.add("error");
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
@@ -212,7 +214,8 @@ function initFaqAccordion() {
 /* Load payment methods from JSON */
 
 function initPaymentMethods() {
-    const items = document.querySelectorAll("#payment-methods .payment-item");
+    const container = document.getElementById("payment-methods");
+    const items = container ? container.querySelectorAll(".payment-item") : [];
     if (items.length === 0) return;
 
     fetch("data/payment-methods.json")
@@ -223,7 +226,9 @@ function initPaymentMethods() {
             return response.json();
         })
         .then(function (data) {
-            if (!data || !Array.isArray(data.paymentMethods)) return;
+            if (!data || !Array.isArray(data.paymentMethods)) {
+                throw new Error("Invalid payment methods format.");
+            }
 
             const methods = data.paymentMethods;
 
@@ -240,6 +245,14 @@ function initPaymentMethods() {
             }
         })
         .catch(function (error) {
-            console.log(error);
+            console.error("Payment methods error:", error);
+
+            let notice = container.querySelector(".payment-error");
+            if (!notice) {
+                notice = document.createElement("p");
+                notice.className = "payment-error form-status error";
+                container.appendChild(notice);
+            }
+            notice.textContent = "Could not load payment methods. Please refresh the page.";
         });
 }
