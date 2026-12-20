@@ -624,3 +624,55 @@ body.dark-theme .theme-toggle-btn:hover {
     padding: 28px 22px;
   }
 }
+.menu-section > h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.menu-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.menu-controls input,
+.menu-controls select {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--green-pale);
+  color: var(--ink);
+  font-family: "Nunito", sans-serif;
+  font-size: 15px;
+}
+
+.menu-controls input {
+  width: 280px;
+  max-width: 100%;
+}
+
+#menu-message {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.coffee-card {
+  cursor: pointer;
+}
+
+.coffee-card button {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .menu-controls {
+    flex-direction: column;
+  }
+
+  .menu-controls input,
+  .menu-controls select {
+    width: 100%;
+  }
+}
