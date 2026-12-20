@@ -1,92 +1,24 @@
-const coffeeCards = document.querySelectorAll(".coffee-card");
 const cartCounter = document.querySelector(".cart-counter");
 const resetButton = document.querySelector(".reset-cart-btn");
 
+const menuContainer = document.querySelector("#coffee-menu");
+const menuMessage = document.querySelector("#menu-message");
+const searchInput = document.querySelector("#menu-search");
+const categoryFilter = document.querySelector("#category-filter");
+
+const modal = document.querySelector(".drink-modal");
+const modalTitle = document.querySelector(".modal-title");
+const modalDescription = document.querySelector(".modal-description");
+const modalCategory = document.querySelector(".modal-category");
+const modalPrice = document.querySelector(".modal-price");
+const closeButton = document.querySelector(".modal-close");
+
+const scrollButton = document.querySelector(".scroll-top-btn");
+
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let menuItems = [];
 
-const drinks = [
-  {
-    name: "Americano",
-    calories: 15,
-    caffeine: "150 mg",
-    size: "250 ml",
-    ingredients: "Espresso, hot water",
-    description: "A classic coffee with a rich aroma and a smooth, bold taste."
-  },
-  {
-    name: "Matcha",
-    calories: 120,
-    caffeine: "70 mg",
-    size: "250 ml",
-    ingredients: "Matcha powder, milk, sugar",
-    description: "Finely ground green tea with a fresh, earthy flavor and a creamy texture."
-  },
-  {
-    name: "Espresso",
-    calories: 5,
-    caffeine: "65 mg",
-    size: "30 ml",
-    ingredients: "Ground coffee, water",
-    description: "A small but powerful shot of coffee with an intense flavor and a rich crema."
-  },
-  {
-    name: "Bubble Tea",
-    calories: 250,
-    caffeine: "45 mg",
-    size: "400 ml",
-    ingredients: "Tea, milk, tapioca pearls, sugar",
-    description: "A refreshing, sweet tea with milk and chewy tapioca pearls."
-  },
-  {
-    name: "Glace",
-    calories: 180,
-    caffeine: "80 mg",
-    size: "300 ml",
-    ingredients: "Coffee, ice cream, ice",
-    description: "Chilled coffee with a scoop of ice cream. A sweet and refreshing summer treat."
-  },
-  {
-    name: "Cappuccino",
-    calories: 110,
-    caffeine: "75 mg",
-    size: "200 ml",
-    ingredients: "Espresso, steamed milk, milk foam",
-    description: "Espresso blended with steamed milk and a thick layer of silky foam."
-  },
-  {
-    name: "Lavender raf",
-    calories: 220,
-    caffeine: "75 mg",
-    size: "250 ml",
-    ingredients: "Espresso, cream, vanilla, lavender",
-    description: "Cream, vanilla and lavender. A smooth coffee with a delicate floral flavor."
-  },
-  {
-    name: "Iced latte",
-    calories: 130,
-    caffeine: "130 mg",
-    size: "300 ml",
-    ingredients: "Double espresso, cold milk, ice",
-    description: "Double espresso, cold milk and ice. A refreshing drink for warm days."
-  },
-  {
-    name: "Pumpkin latte",
-    calories: 190,
-    caffeine: "75 mg",
-    size: "250 ml",
-    ingredients: "Espresso, pumpkin, cinnamon, nutmeg, milk",
-    description: "Spiced pumpkin, cinnamon and nutmeg. A warm and cozy seasonal drink."
-  },
-  {
-    name: "Butter croissant",
-    calories: 270,
-    caffeine: "0 mg",
-    size: "80 g",
-    ingredients: "Wheat flour, butter, milk, sugar, yeast",
-    description: "Baked every morning with real butter. A fresh and crispy pastry."
-  }
-];
-
+// UPDATE CART COUNTER
 
 function updateCartCounter() {
 
@@ -102,6 +34,8 @@ function updateCartCounter() {
 
 updateCartCounter();
 
+// RESET CART
+
 resetButton.addEventListener("click", function() {
 
   cart = [];
@@ -112,88 +46,225 @@ resetButton.addEventListener("click", function() {
 
 });
 
-coffeeCards.forEach(function(card) {
+// LOAD MENU FROM DATABASE
 
-  const button = card.querySelector(".add-cart-btn");
+async function loadMenu() {
 
-  button.addEventListener("click", function(event) {
+  menuMessage.textContent = "Loading menu...";
 
-    event.stopPropagation();
+  try {
 
-    const index = Number(card.dataset.index);
+    const response = await fetch("/api/items");
 
-    const drinkName = drinks[index].name;
+    if (!response.ok) {
+      throw new Error("Could not load menu");
+    }
 
-    let found = false;
+    menuItems = await response.json();
 
-    for (let i = 0; i < cart.length; i++) {
+    if (!Array.isArray(menuItems)) {
+      throw new Error("Invalid menu data");
+    }
 
-      if (cart[i].name === drinkName) {
+    displayMenu(menuItems);
 
-        cart[i].quantity++;
+    menuMessage.textContent = "";
 
-        found = true;
+  } catch (error) {
+
+    console.error("Menu loading error:", error);
+
+    menuMessage.textContent =
+      "Sorry, we could not load the menu. Please try again later.";
+
+  }
+
+}
+
+// DISPLAY MENU CARDS
+
+function displayMenu(items) {
+
+  menuContainer.innerHTML = "";
+
+  if (items.length === 0) {
+
+    menuMessage.textContent = "No menu items found.";
+
+    return;
+
+  }
+
+  menuMessage.textContent = "";
+
+  items.forEach(function(item) {
+
+    const card = document.createElement("div");
+    card.className = "coffee-card";
+    card.dataset.id = item.id;
+
+    const heading = document.createElement("div");
+    heading.className = "card-heading";
+
+    const title = document.createElement("h2");
+    title.textContent = item.name;
+
+    const icon = document.createElement("span");
+    icon.className = "coffee-icon";
+
+    if (item.category === "coffee") {
+      icon.textContent = "☕";
+    } else if (item.category === "cold") {
+      icon.textContent = "❄";
+    } else if (item.category === "tea") {
+      icon.textContent = "🍵";
+    } else if (item.category === "seasonal") {
+      icon.textContent = "🎃";
+    } else {
+      icon.textContent = "🥐";
+    }
+
+    heading.appendChild(title);
+    heading.appendChild(icon);
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = item.description;
+
+    const priceContainer = document.createElement("div");
+
+    if (item.oldPrice !== null) {
+
+      priceContainer.className = "price-container";
+
+      const oldPrice = document.createElement("span");
+      oldPrice.className = "old-price";
+      oldPrice.textContent = item.oldPrice + " tg";
+
+      const newPrice = document.createElement("span");
+      newPrice.className = "new-price";
+      newPrice.textContent = item.price + " tg";
+
+      priceContainer.appendChild(oldPrice);
+      priceContainer.appendChild(newPrice);
+
+    } else {
+
+      priceContainer.className = "price";
+      priceContainer.textContent = item.price + " tg";
+
+    }
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "add-cart-btn";
+    button.textContent = "Add to Cart";
+
+    card.appendChild(heading);
+    card.appendChild(description);
+    card.appendChild(priceContainer);
+    card.appendChild(button);
+
+    menuContainer.appendChild(card);
+
+
+    // ADD ITEM TO CART
+
+    button.addEventListener("click", function(event) {
+
+      event.stopPropagation();
+
+      let found = false;
+
+      for (let i = 0; i < cart.length; i++) {
+
+        if (cart[i].name === item.name) {
+
+          cart[i].quantity++;
+
+          found = true;
+
+          break;
+
+        }
 
       }
 
-    }
+      if (!found) {
 
-    if (!found) {
+        cart.push({
+          name: item.name,
+          quantity: 1
+        });
 
-      cart.push({
-        name: drinkName,
-        quantity: 1
-      });
+      }
 
-    }
+      localStorage.setItem("cart", JSON.stringify(cart));
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCounter();
 
-    updateCartCounter();
+      button.textContent = "Added!";
 
-    button.textContent = "Added!";
+      setTimeout(function() {
 
-    setTimeout(function() {
+        button.textContent = "Add to Cart";
 
-      button.textContent = "Add to Cart";
+      }, 1000);
 
-    }, 1000);
+    });
 
-  });
 
-});
+    // OPEN ITEM DETAILS
 
-const modal = document.querySelector(".drink-modal");
+    card.addEventListener("click", function() {
 
-const modalTitle = document.querySelector(".modal-title");
-const modalDescription = document.querySelector(".modal-description");
-const modalCalories = document.querySelector(".modal-calories");
-const modalCaffeine = document.querySelector(".modal-caffeine");
-const modalSize = document.querySelector(".modal-size");
-const modalIngredients = document.querySelector(".modal-ingredients");
+      modalTitle.textContent = item.name;
+      modalDescription.textContent = item.description;
+      modalCategory.textContent = item.category;
+      modalPrice.textContent = item.price + " tg";
 
-const closeButton = document.querySelector(".modal-close");
+      if (item.oldPrice !== null) {
+        modalPrice.textContent += " (discounted from " +
+          item.oldPrice + " tg)";
+      }
 
-coffeeCards.forEach(function(card) {
+      modal.classList.add("active");
 
-  card.addEventListener("click", function() {
-
-    const index = Number(card.dataset.index);
-
-    const drink = drinks[index];
-
-    modalTitle.textContent = drink.name;
-    modalDescription.textContent = drink.description;
-    modalCalories.textContent = drink.calories + " kcal";
-    modalCaffeine.textContent = drink.caffeine;
-    modalSize.textContent = drink.size;
-    modalIngredients.textContent = drink.ingredients;
-
-    modal.classList.add("active");
+    });
 
   });
 
-});
+}
+
+// SEARCH AND CATEGORY FILTER
+
+function filterMenu() {
+
+  const searchText = searchInput.value.toLowerCase();
+  const selectedCategory = categoryFilter.value;
+
+  const filteredItems = menuItems.filter(function(item) {
+
+    const matchesName = item.name.toLowerCase().includes(searchText);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      item.category === selectedCategory;
+
+    return matchesName && matchesCategory;
+
+  });
+
+  displayMenu(filteredItems);
+
+}
+
+searchInput.addEventListener("input", filterMenu);
+
+categoryFilter.addEventListener("change", filterMenu);
+
+
+// CLOSE MODAL
 
 closeButton.addEventListener("click", function() {
 
@@ -221,23 +292,29 @@ document.addEventListener("keydown", function(event) {
 
 });
 
-const scrollButton = document.querySelector(".scroll-top-btn");
+// SCROLL TO TOP
 
-window.onscroll = function () {
+window.onscroll = function() {
 
-    if (document.documentElement.scrollTop > 100) {
-        scrollButton.style.display = "block";
-    } else {
-        scrollButton.style.display = "none";
-    }
+  if (document.documentElement.scrollTop > 100) {
+
+    scrollButton.style.display = "block";
+
+  } else {
+
+    scrollButton.style.display = "none";
+
+  }
 
 };
 
-scrollButton.addEventListener("click", function () {
+scrollButton.addEventListener("click", function() {
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
 });
+
+loadMenu();
