@@ -3,6 +3,8 @@
 **Website:** https://aliyusha0.github.io/coffee-shop/public/
 **Repository:** https://github.com/aliyusha0/coffee-shop
 
+Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a delivery form and an admin page. Built with HTML, CSS, JavaScript, Node.js, Express and PostgreSQL.
+
 ## Midterm 2 features
 
 ### All pages - Team 
@@ -38,7 +40,7 @@
 ### Project Structure
 * `public/` - frontend pages, styles, scripts, images, and JSON data
 * `routes/` - backend API routes (for example, `routes/delivery.js`)
-* `sql/` - SQL scripts to create tables and add initial data
+* `database/` - SQL scripts to create tables and add initial data
 * `server.js` - main server file
 * `.env.example` - sample environment variables
 * `.env` - local settings and secrets (ignored by Git)
@@ -70,11 +72,13 @@
 - **Styles & layout:** Fixed the "Get to know us" cards on phones: they now go in one column (`public/css/index.css`).
 - **Structure & Git:** Connected the cards route in `server.js` and removed `public/data/items.json`, because the data is now in the database.
 
-
 ## How to Run Locally
-1. Clone the repo and open the project folder.
-2. Run `npm install` to install all packages from `package.json`.
-3. Copy `.env.example` to `.env` and add your PostgreSQL credentials and port (`3000` by default).
-4. Create the database in PostgreSQL and run the SQL scripts from `sql/`.
-5. Run `node server.js` and open `http://localhost:3000`.
+1. Install [Node.js](https://nodejs.org/) (LTS) and [PostgreSQL](https://www.postgresql.org/download/).
+2. Clone the repo and open the project folder.
+3. Run `npm install` to install all packages from `package.json`.
+4. Create a database in PostgreSQL, for example `coffee_shop`.
+5. Run the SQL scripts from `database/`: first `schema.sql` (creates the tables), then `seed.sql` (adds the drinks and sample messages).
+6. Copy `.env.example` to `.env` and write your database name and PostgreSQL password there.
+7. Run `npm start` and open `http://localhost:3000`. The admin page is `http://localhost:3000/admin.html`.
 
+Running `schema.sql` again deletes all saved data and creates empty tables.
