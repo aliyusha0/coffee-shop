@@ -78,7 +78,7 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 3. Run `npm install` to install all packages from `package.json`.
 4. Create a database in PostgreSQL, for example `coffee_shop`.
 5. Run the SQL scripts from `database/`: first `schema.sql` (creates the tables), then `seed.sql` (adds the drinks and sample messages).
-6. Copy `.env.example` to `.env` and write your database name and PostgreSQL password there.
+6. Copy `.env.example` to `.env` and write your database name, PostgreSQL password and port (`5432` by default) there.
 7. Run `npm start` and open `http://localhost:3000`. The admin page is `http://localhost:3000/admin.html`.
 
 Running `schema.sql` again deletes all saved data and creates empty tables.
