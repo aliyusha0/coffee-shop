@@ -21,7 +21,6 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 | :--- | :--- | :--- |
 | "Get to know us" cards layout on phones | Changed cards to display in a single column on small screens | `public/css/index.css` |
 | Old discount CSS rules overrode shared header styles | Removed conflicting rules and added responsive countdown/calculator layout | `public/css/discount.css` |
-| Delivery form feedback, error and character counter placement | Kept error and counter aligned in `.counter-row`, blocked duplicate submits during requests, added clear status messages | `public/js/delivery.js`, `public/css/delivery.css` |
 | Frontend and backend structure for database integration | Moved frontend files to `public/`, removed static `public/data/items.json`, connected Express routes and PostgreSQL | `server.js`, `routes/`, `database/` |
 
 ## Project Structure
