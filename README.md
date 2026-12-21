@@ -8,7 +8,7 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 ## Team and Contributions
 
 - **All pages (Team):** Shared burger menu, dark theme, `public/js/common.js`, `public/css/styles.css`.
-- **Home page (`public/index.html`) — Akimbayeva Aliya:** Drink cards loaded from the database (`GET /api/items`), filter, search, sorting, and mobile card layout fixes (`public/js/index.js`, `public/css/index.css`).
+- **Home page (`public/index.html`) — Akimbayeva Aliya:** Drink cards loaded from the database (`GET /api/items`), filter, search, sorting, and a tablet layout for iPad (`public/js/index.js`, `public/css/index.css`, `routes/items.js`, `db.js`, `database/`).
 - **Delivery page (`public/delivery.html`) — Yelizaveta Kolkova:** Interactive FAQ accordion, payment methods via `fetch()`, contact form with validation and 300-character counter, PostgreSQL delivery inquiries integration (`public/js/delivery.js`, `public/css/delivery.css`, `routes/delivery.js`, `database/`).
 - **About us page (`public/history.html`) — Kudaibergen Dariya:**Dynamic image gallery loaded from the Express API (GET /api/gallery) using fetch(), interactive gallery controls, and modal windows for Principles (public/js/history.js, routes/gallery.js).
 - **Discounts page (`public/discounts.html`) — Absaliamova Kamilla:** Countdown timer, live price calculator, drinks loaded from `/api/items` with loading/error states, and mobile/header CSS fixes (`public/js/discount.js`, `public/css/discount.css`).
@@ -19,7 +19,7 @@ Website of a coffee shop in Almaty: drinks from a PostgreSQL database, a deliver
 
 | Feedback (what was wrong) | What we changed | File(s) |
 | :--- | :--- | :--- |
-| "Get to know us" cards layout on phones | Changed cards to display in a single column on small screens | `public/css/index.css` |
+| Midterm 1: the home page did not look good on iPad | Added media queries for tablets (561–1024px): 3 cards in a row on iPad landscape, 2 on iPad portrait, the header stays in one line, search and sort fit in one row | `public/css/index.css` |
 | Old discount CSS rules overrode shared header styles | Removed conflicting rules and added responsive countdown/calculator layout | `public/css/discount.css` |
 | Frontend and backend structure for database integration | Moved frontend files to `public/`, removed static `public/data/items.json`, connected Express routes and PostgreSQL | `server.js`, `routes/`, `database/` |
 
